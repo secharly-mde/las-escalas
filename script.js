@@ -61,6 +61,17 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
+    function catmullRom(p0, p1, p2, p3, t) {
+        const t2 = t * t;
+        const t3 = t2 * t;
+        return 0.5 * (
+            (2 * p1) +
+            (-p0 + p2) * t +
+            (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
+            (-p0 + 3 * p1 - 3 * p2 + p3) * t3
+        );
+    }
+
     function computeFlightTarget() {
         if (!hasAtlas || steps.length === 0) return;
         const vw = window.innerWidth;
@@ -99,57 +110,47 @@ document.addEventListener("DOMContentLoaded", () => {
         const a = getStepCam(steps[idxA], vw, vh);
         const b = getStepCam(steps[idxB], vw, vh);
 
-        // Short landing dwell zone so the camera lifts off immediately as you scroll away
-        const dwell = 0.08;
-        let u = 0;
-        if (idxA === idxB || rawT <= dwell) {
-            u = 0;
-        } else if (rawT >= 1 - dwell) {
-            u = 1;
-        } else {
-            u = (rawT - dwell) / (1 - 2 * dwell);
-        }
-
+        // Continuous C2-smooth parameter (no hard dwell cliff, no stop-and-pop yo-yo)
+        const u = (idxA === idxB) ? 0 : rawT;
         const easePos = u * u * (3 - 2 * u);
+
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const dist = Math.hypot(dx, dy);
         const zoomDiff = Math.abs(b.zoom - a.zoom);
         const shouldFly = !prefersReducedMotion && (dist > 60 || zoomDiff > 0.35);
 
-        const rawArc = shouldFly ? Math.sin(Math.PI * u) : 0;
-        const arc = rawArc > 0 ? Math.pow(rawArc, 0.72) : 0;
+        // sin²(πu): zero slope & zero acceleration at stations -> silky, weightless liftoff & touchdown
+        const s = shouldFly ? Math.sin(Math.PI * u) : 0;
+        const arc = s * s;
 
-        const distFactor = clamp(dist / 2200, 0.5, 1.2);
+        const distFactor = clamp(dist / 2200, 0.5, 1.15);
         const baseZoom = lerp(a.zoom, b.zoom, easePos);
 
-        // Climb to aerial altitude mid-flight, then dive zenithally onto the target
-        const cruiseZoom = Math.min(baseZoom, Math.max(0.82, 1.28 - distFactor * 0.38));
+        // Gentle cruising altitude breath (instead of extreme zoom-out / zoom-in pogo)
+        const cruiseZoom = Math.min(baseZoom, Math.max(1.22, 1.65 - distFactor * 0.28));
         const finalZoom = (a.isHero && b.isHero)
             ? baseZoom
-            : lerp(baseZoom, cruiseZoom, arc);
+            : lerp(baseZoom, cruiseZoom, arc * 0.85);
 
-        // Unmistakable vintage 3D vector flight-sim overflight pitch (rotateX) + heading/bank (rotateZ) + Z-altitude lift
-        const maxPitch = (a.isHero || b.isHero) ? 54 : (54 + distFactor * 10);
+        // Fluid 3D overflight angle & gentle banking
+        const maxPitch = (a.isHero || b.isHero) ? 42 : (40 + distFactor * 9);
         const pitch = shouldFly ? maxPitch * arc : 0;
-        const bankDir = clamp(dx / 1200, -1, 1);
+        const bankDir = clamp(dx / 1400, -1, 1);
         const headingRot = lerp(a.rot, b.rot, easePos);
-        const bank = headingRot + (shouldFly ? (-bankDir * 14.0 * arc) : 0);
-        const zLift = shouldFly ? (220 * distFactor * arc) : 0;
+        const bank = headingRot + (shouldFly ? (-bankDir * 8.5 * arc) : 0);
+        const zLift = shouldFly ? (115 * distFactor * arc) : 0;
 
-        // Curved quadratic Bezier overflight trajectory (sweeps around terrain ridges instead of straight rails)
+        // Continuous Catmull-Rom spline through stations for seamless unbroken glide from place to place
         let targetX = lerp(a.x, b.x, easePos);
         let targetY = lerp(a.y, b.y, easePos);
-        if (shouldFly && dist > 120 && !a.isHero && !b.isHero) {
-            const side = ((idxA - 1) % 2 === 0) ? 1 : -1;
-            const nx = -dy / dist;
-            const ny = dx / dist;
-            const bow = dist * 0.14 * side;
-            const ctrlX = (a.x + b.x) * 0.5 + nx * bow;
-            const ctrlY = (a.y + b.y) * 0.5 + ny * bow;
-            const inv = 1 - easePos;
-            targetX = inv * inv * a.x + 2 * inv * easePos * ctrlX + easePos * easePos * b.x;
-            targetY = inv * inv * a.y + 2 * inv * easePos * ctrlY + easePos * easePos * b.y;
+        if (shouldFly && dist > 100 && !a.isHero && !b.isHero) {
+            const prevStep = steps[Math.max(0, idxA - 1)];
+            const nextStep = steps[Math.min(steps.length - 1, idxB + 1)];
+            const p0 = prevStep.classList.contains('hero') ? a : getStepCam(prevStep, vw, vh);
+            const p3 = nextStep.classList.contains('hero') ? b : getStepCam(nextStep, vw, vh);
+            targetX = catmullRom(p0.x, a.x, b.x, p3.x, u);
+            targetY = catmullRom(p0.y, a.y, b.y, p3.y, u);
         }
 
         camTarget.x = targetX;
@@ -159,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
         camTarget.bank = bank;
         camTarget.zLift = zLift;
         camTarget.screenX = lerp(a.screenX, b.screenX, easePos);
-        camTarget.screenY = lerp(a.screenY, b.screenY, easePos) + (vh * 0.06 * arc);
+        camTarget.screenY = lerp(a.screenY, b.screenY, easePos) + (vh * 0.04 * arc);
         camTarget.baseScale = lerp(a.baseScale, b.baseScale, easePos);
     }
 
@@ -411,7 +412,7 @@ document.addEventListener("DOMContentLoaded", () => {
             computeFlightTarget();
         }
 
-        const k = 1 - Math.exp(-dt * 6.2);
+        const k = 1 - Math.exp(-dt * 4.2);
         camState.x = lerp(camState.x, camTarget.x, k);
         camState.y = lerp(camState.y, camTarget.y, k);
         camState.zoom = lerp(camState.zoom, camTarget.zoom, k);
