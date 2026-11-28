@@ -771,6 +771,12 @@ body.is-reading-mode .atlas-viewport {
     shape-rendering: geometricPrecision;
 }
 
+.atlas-canvas svg.topo-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
 /* Optical loupe reticle ring in the open viewport area */
 .loupe-reticle {
     position: fixed;

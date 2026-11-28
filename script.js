@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let flightRaf = null;
     let lastFrameTime = 0;
     let flightInitialized = false;
+    let topoLayers = [];
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const camState = {
@@ -170,9 +171,17 @@ document.addEventListener("DOMContentLoaded", () => {
         const is3D = !isSettled && (pitch > 0 || zLift > 0);
 
         if (is3D) {
-            // Active 3D aerial overflight: GPU-accelerated perspective
+            // Active 3D aerial overflight: GPU-accelerated perspective + 3D mountain relief strata
             atlasViewport.style.perspective = '680px';
             atlasViewport.style.perspectiveOrigin = `${camState.screenX.toFixed(1)}px ${camState.screenY.toFixed(1)}px`;
+            if (topoLayers.length > 0) {
+                atlasCanvas.style.transformStyle = 'preserve-3d';
+                const relief = clamp(pitch / 34, 0, 1);
+                for (let i = 0; i < topoLayers.length; i++) {
+                    const layer = topoLayers[i];
+                    layer.el.style.transform = `translate3d(0, 0, ${(layer.z * relief).toFixed(1)}px)`;
+                }
+            }
             atlasCanvas.style.transform =
                 `translate3d(${camState.screenX.toFixed(1)}px, ${camState.screenY.toFixed(1)}px, ${(-zLift).toFixed(1)}px) ` +
                 `rotateX(${pitch.toFixed(2)}deg) ` +
@@ -182,6 +191,12 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             // Zenithal landing: drop 3D GPU layer so the browser re-rasterizes inline SVG vectors at native Retina sharpness
             atlasViewport.style.perspective = 'none';
+            if (topoLayers.length > 0) {
+                atlasCanvas.style.transformStyle = 'flat';
+                for (let i = 0; i < topoLayers.length; i++) {
+                    topoLayers[i].el.style.transform = 'none';
+                }
+            }
             const rotPart = bank !== 0 ? `rotate(${bank.toFixed(2)}deg) ` : '';
             atlasCanvas.style.transform =
                 `translate(${camState.screenX.toFixed(1)}px, ${camState.screenY.toFixed(1)}px) ` +
@@ -275,6 +290,23 @@ document.addEventListener("DOMContentLoaded", () => {
                 .then(r => r.text())
                 .then(svgText => {
                     atlasCanvas.innerHTML = svgText;
+                    // Promote multi-elevation topo-stratum groups into true 3D sibling SVG layers
+                    topoLayers = [];
+                    const svgNS = 'http://www.w3.org/2000/svg';
+                    const strata = Array.from(atlasCanvas.querySelectorAll('g.topo-stratum[data-z]'));
+                    strata.forEach(g => {
+                        const z = parseFloat(g.getAttribute('data-z')) || 0;
+                        if (z > 0) {
+                            const layerSvg = document.createElementNS(svgNS, 'svg');
+                            layerSvg.setAttribute('class', 'topo-layer');
+                            layerSvg.setAttribute('viewBox', '0 0 3600 2400');
+                            layerSvg.setAttribute('width', '3600');
+                            layerSvg.setAttribute('height', '2400');
+                            layerSvg.appendChild(g);
+                            atlasCanvas.appendChild(layerSvg);
+                            topoLayers.push({ el: layerSvg, z });
+                        }
+                    });
                     wakeFlight(true);
                 })
                 .catch(err => console.error('Atlas SVG load error:', err));
