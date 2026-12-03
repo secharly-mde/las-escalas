@@ -22,6 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
     let terrainCanvas = null;
     let terrainCtx = null;
     let terrainMesh = null;
+    let drapedSegs = [];
+    let themeAnimUntil = 0;
+    let lastInvertState = null;
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const camState = {
@@ -164,23 +167,56 @@ document.addEventListener("DOMContentLoaded", () => {
         camTarget.baseScale = lerp(a.baseScale, b.baseScale, easePos);
     }
 
-    // TRUE 3D WIREFRAME MOUNTAIN TERRAIN (Vintage 3D Flight-Sim Mesh synced to Atlas Camera)
+    // TRUE 3D WIREFRAME MOUNTAIN TERRAIN + TERRAIN-DRAPED GEOGLYPHS (Synced to Atlas Camera)
+    let terrainPeaks = [];
+    let terrainPads = [];
+
+    function sampleTerrainHeight(x, y) {
+        let h = 0;
+        for (let p = 0; p < terrainPeaks.length; p++) {
+            const pk = terrainPeaks[p];
+            const dx = x - pk.x;
+            const dy = y - pk.y;
+            const ca = Math.cos(pk.ang);
+            const sa = Math.sin(pk.ang);
+            const u = dx * ca + dy * sa;
+            const v = -dx * sa + dy * ca;
+            const d2 = (u / pk.rx) ** 2 + (v / pk.ry) ** 2;
+            if (d2 < 7.0) {
+                h += pk.amp * Math.exp(-d2 * 1.15);
+            }
+        }
+        const ridge =
+            32 * Math.sin(x * 0.0052 + y * 0.0031) * Math.cos(y * 0.0044 - x * 0.0019) +
+            20 * Math.sin(x * 0.011 - y * 0.0085 + 1.1);
+        h = Math.max(0, h + ridge);
+
+        // Gentle alpine basins around stations (keeps subtle rolling relief instead of harsh flat cutouts)
+        for (let k = 0; k < terrainPads.length; k++) {
+            const dist = Math.hypot(x - terrainPads[k].x, y - terrainPads[k].y);
+            if (dist < 400) {
+                const t = dist / 400;
+                const smooth = t * t * (3 - 2 * t);
+                h *= (0.16 + 0.84 * smooth);
+            }
+        }
+        return h;
+    }
+
     function initMountainTerrain() {
         const cols = 54;
         const rows = 36;
         const minX = -600, maxX = 4200;
         const minY = -600, maxY = 3000;
 
-        // Gather non-hero station coordinates so we carve clean flat valleys around every diagram
-        const pads = steps
+        terrainPads = steps
             .filter(s => !s.classList.contains('hero'))
             .map(s => ({
                 x: parseFloat(s.getAttribute('data-cam-x')) || 1800,
                 y: parseFloat(s.getAttribute('data-cam-y')) || 1200
             }));
 
-        // Mountain ridges & peaks placed in the terrain between/around valleys
-        const peaks = [
+        terrainPeaks = [
             { x: 1380, y:  780, amp: 420, rx: 430, ry: 230, ang: -0.48 },
             { x: 2260, y:  700, amp: 390, rx: 400, ry: 220, ang:  0.38 },
             { x: 1240, y: 1460, amp: 370, rx: 370, ry: 240, ang:  0.58 },
@@ -202,42 +238,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const y = minY + (r / (rows - 1)) * (maxY - minY);
             for (let c = 0; c < cols; c++) {
                 const x = minX + (c / (cols - 1)) * (maxX - minX);
-                let h = 0;
-                for (let p = 0; p < peaks.length; p++) {
-                    const pk = peaks[p];
-                    const dx = x - pk.x;
-                    const dy = y - pk.y;
-                    const ca = Math.cos(pk.ang);
-                    const sa = Math.sin(pk.ang);
-                    const u = dx * ca + dy * sa;
-                    const v = -dx * sa + dy * ca;
-                    const d2 = (u / pk.rx) ** 2 + (v / pk.ry) ** 2;
-                    if (d2 < 7.0) {
-                        h += pk.amp * Math.exp(-d2 * 1.15);
-                    }
-                }
-                // Crisp geological jaggedness
-                const ridge =
-                    34 * Math.sin(x * 0.0052 + y * 0.0031) * Math.cos(y * 0.0044 - x * 0.0019) +
-                    22 * Math.sin(x * 0.011 - y * 0.0085 + 1.1);
-                h = Math.max(0, h + ridge);
-
-                // Sculpt natural amphitheater valleys around every geoglyph (flat inner basin blending smoothly into surrounding ridges)
-                for (let k = 0; k < pads.length; k++) {
-                    const dist = Math.hypot(x - pads[k].x, y - pads[k].y);
-                    if (dist < 210) {
-                        h = 0;
-                        break;
-                    } else if (dist < 420) {
-                        const t = (dist - 210) / 210;
-                        h *= t * t * (3 - 2 * t);
-                    }
-                }
+                const h = sampleTerrainHeight(x, y);
                 verts.push({ x, y, z: h, sx: 0, sy: 0, sz: 0, vis: false });
             }
         }
 
-        // Keep ALL terrain quads (valleys AND mountains) so the wireframe mesh flows unbroken across the entire world
         const quads = [];
         for (let r = 0; r < rows - 1; r++) {
             for (let c = 0; c < cols - 1; c++) {
@@ -246,10 +251,62 @@ document.addEventListener("DOMContentLoaded", () => {
                 const i2 = i0 + cols + 1;
                 const i3 = i0 + cols;
                 const maxH = Math.max(verts[i0].z, verts[i1].z, verts[i2].z, verts[i3].z);
-                quads.push({ i0, i1, i2, i3, maxH, depth: 0 });
+                quads.push({ type: 0, i0, i1, i2, i3, maxH, depth: 0 });
             }
         }
         terrainMesh = { verts, quads };
+    }
+
+    function buildDrapedGeoglyphs() {
+        drapedSegs = [];
+        if (!atlasCanvas || !terrainMesh) return;
+        const svg = atlasCanvas.querySelector('svg');
+        if (!svg) return;
+
+        // Sample geometry from all stations and flight paths directly into 3D terrain-draped segments
+        const rootCTM = svg.getScreenCTM();
+        const rootInv = rootCTM ? rootCTM.inverse() : null;
+        const shapes = svg.querySelectorAll('g[id^="placed-station-"] path, g[id^="placed-station-"] line, g[id^="placed-station-"] polyline, g[id^="placed-station-"] polygon, g[id^="placed-station-"] circle, g[id^="placed-station-"] ellipse, #atlas-paths path');
+
+        shapes.forEach(el => {
+            if (typeof el.getTotalLength !== 'function') return;
+            let len = 0;
+            try { len = el.getTotalLength(); } catch (e) { return; }
+            if (!len || len < 4) return;
+
+            const elCTM = el.getScreenCTM();
+            const m = (elCTM && rootInv) ? rootInv.multiply(elCTM) : null;
+            const sw = parseFloat(el.getAttribute('stroke-width')) || 1.4;
+            const op = parseFloat(el.getAttribute('opacity')) || 0.85;
+            const isDashed = !!el.getAttribute('stroke-dasharray');
+
+            // Adaptive step length so curves look silky over hills while staying super fast
+            const stepLen = isDashed ? 42 : 24;
+            const n = Math.max(2, Math.min(72, Math.ceil(len / stepLen)));
+
+            let prev = null;
+            for (let i = 0; i <= n; i++) {
+                const pt = el.getPointAtLength((i / n) * len);
+                const wx = m ? (pt.x * m.a + pt.y * m.c + m.e) : pt.x;
+                const wy = m ? (pt.x * m.b + pt.y * m.d + m.f) : pt.y;
+                const wz = sampleTerrainHeight(wx, wy) + 6; // Hover 6 units above terrain surface to prevent z-fighting
+                const cur = { x: wx, y: wy, z: wz };
+                if (prev) {
+                    if (!isDashed || (i % 2 === 1)) {
+                        drapedSegs.push({
+                            type: 1,
+                            p0: prev,
+                            p1: cur,
+                            sw: Math.min(2.6, Math.max(0.9, sw)),
+                            op: Math.min(0.95, Math.max(0.28, op)),
+                            sx0: 0, sy0: 0, sx1: 0, sy1: 0,
+                            depth: 0
+                        });
+                    }
+                }
+                prev = cur;
+            }
+        });
     }
 
     function resizeTerrainCanvas() {
@@ -262,15 +319,24 @@ document.addEventListener("DOMContentLoaded", () => {
         terrainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    function parseRgb(cssColor, fallback) {
+        const m = cssColor && cssColor.match(/\d+/g);
+        if (m && m.length >= 3) return `${m[0]}, ${m[1]}, ${m[2]}`;
+        return fallback;
+    }
+
     function renderMountainTerrain(finalScale, pitchDeg, bankDeg, zLift) {
         if (!terrainCanvas || !terrainCtx || !terrainMesh) return;
         const w = window.innerWidth;
         const h = window.innerHeight;
         terrainCtx.clearRect(0, 0, w, h);
 
-        // Keep whisper-soft valley mesh visible even at zenith (0.28) so diagrams feel etched into the terrain, rising to 1.0 in flight
-        const flightAlpha = clamp((pitchDeg - 1.0) / 24, 0, 1);
-        const meshVis = 0.28 + 0.72 * flightAlpha;
+        const flightAlpha = clamp((pitchDeg - 0.8) / 22, 0, 1);
+        const meshVis = 0.24 + 0.76 * flightAlpha;
+
+        // Crossfade flat SVG out during 3D flight so 3D terrain-draped geoglyphs take over with real mountain occlusion
+        const svgOp = clamp(1 - (pitchDeg - 2.5) / 10, 0, 1);
+        atlasCanvas.style.opacity = svgOp.toFixed(3);
 
         const P = 680;
         const radPitch = pitchDeg * Math.PI / 180;
@@ -280,6 +346,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const cx = camState.x, cy = camState.y;
         const sx0 = camState.screenX, sy0 = camState.screenY;
         const reliefScale = flightAlpha;
+
+        // Read live transitioning CSS colors so Light <-> Dark fades seamlessly with zero blocky patches!
+        const cs = getComputedStyle(body);
+        const fillCol = cs.backgroundColor || (body.classList.contains('invert') ? 'rgb(13, 14, 16)' : 'rgb(245, 244, 240)');
+        const rgb = parseRgb(cs.color, body.classList.contains('invert') ? '238, 235, 228' : '18, 18, 20');
 
         const verts = terrainMesh.verts;
         for (let i = 0; i < verts.length; i++) {
@@ -306,7 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        // Painter's algorithm: sort quads back-to-front so foreground peaks hide distant ones
+        // Combined painter's list: terrain quads + 3D terrain-draped geoglyph segments!
         const quads = terrainMesh.quads;
         const drawList = [];
         for (let i = 0; i < quads.length; i++) {
@@ -321,38 +392,75 @@ document.addEventListener("DOMContentLoaded", () => {
             q.depth = (v0.sz + v1.sz + v2.sz + v3.sz) * 0.25;
             drawList.push(q);
         }
+
+        // Project 3D draped geoglyph segments when flying (crossfades cleanly with the Retina SVG)
+        const drapeVis = 1 - svgOp;
+        if (drapeVis > 0.01 && drapedSegs.length > 0) {
+            for (let i = 0; i < drapedSegs.length; i++) {
+                const s = drapedSegs[i];
+                const a = s.p0, b = s.p1;
+
+                const ax1 = (a.x - cx) * finalScale, ay1 = (a.y - cy) * finalScale, az1 = a.z * reliefScale * finalScale;
+                const ax2 = ax1 * cosB - ay1 * sinB, ay2 = ax1 * sinB + ay1 * cosB;
+                const ay3 = ay2 * cosP - az1 * sinP, az4 = ay2 * sinP + az1 * cosP - zLift;
+                if (az4 >= P - 60) continue;
+
+                const bx1 = (b.x - cx) * finalScale, by1 = (b.y - cy) * finalScale, bz1 = b.z * reliefScale * finalScale;
+                const bx2 = bx1 * cosB - by1 * sinB, by2 = bx1 * sinB + by1 * cosB;
+                const by3 = by2 * cosP - bz1 * sinP, bz4 = by2 * sinP + bz1 * cosP - zLift;
+                if (bz4 >= P - 60) continue;
+
+                const ka = P / (P - az4), kb = P / (P - bz4);
+                const asx = sx0 + ax2 * ka, asy = sy0 + ay3 * ka;
+                const bsx = sx0 + bx2 * kb, bsy = sy0 + by3 * kb;
+
+                if (Math.max(asx, bsx) < -40 || Math.min(asx, bsx) > w + 40 || Math.max(asy, bsy) < -40 || Math.min(asy, bsy) > h + 40) continue;
+
+                s.sx0 = asx; s.sy0 = asy;
+                s.sx1 = bsx; s.sy1 = bsy;
+                s.depth = (az4 + bz4) * 0.5 + 14; // Bias slightly above local terrain quad, still occluded by taller foreground ridges!
+                drawList.push(s);
+            }
+        }
+
         drawList.sort((a, b) => a.depth - b.depth);
 
-        const isDark = body.classList.contains('invert');
-        const fillCol = isDark ? '#0D0E10' : '#F5F4F0';
-        const rgb = isDark ? '238, 235, 228' : '18, 18, 20';
-
-        terrainCtx.lineWidth = 0.8;
         terrainCtx.lineJoin = 'round';
+        terrainCtx.lineCap = 'round';
         terrainCtx.fillStyle = fillCol;
 
         for (let i = 0; i < drawList.length; i++) {
-            const q = drawList[i];
-            const v0 = verts[q.i0], v1 = verts[q.i1], v2 = verts[q.i2], v3 = verts[q.i3];
+            const item = drawList[i];
+            if (item.type === 0) {
+                const v0 = verts[item.i0], v1 = verts[item.i1], v2 = verts[item.i2], v3 = verts[item.i3];
+                const hNorm = clamp(item.maxH / 340, 0, 1);
+                const distFade = clamp(1 - Math.max(0, -item.depth - 200) / 1700, 0.08, 1);
+                const baseAlpha = 0.065 + 0.30 * hNorm;
+                const lineAlpha = baseAlpha * distFade * meshVis;
 
-            const isMountain = q.maxH > 12;
-            const hNorm = clamp(q.maxH / 340, 0, 1);
-            const distFade = clamp(1 - Math.max(0, -q.depth - 200) / 1700, 0.08, 1);
-            const baseAlpha = isMountain ? (0.08 + 0.30 * hNorm) : 0.065;
-            const lineAlpha = baseAlpha * distFade * meshVis;
+                terrainCtx.beginPath();
+                terrainCtx.moveTo(v0.sx, v0.sy);
+                terrainCtx.lineTo(v1.sx, v1.sy);
+                terrainCtx.lineTo(v2.sx, v2.sy);
+                terrainCtx.lineTo(v3.sx, v3.sy);
+                terrainCtx.closePath();
 
-            terrainCtx.beginPath();
-            terrainCtx.moveTo(v0.sx, v0.sy);
-            terrainCtx.lineTo(v1.sx, v1.sy);
-            terrainCtx.lineTo(v2.sx, v2.sy);
-            terrainCtx.lineTo(v3.sx, v3.sy);
-            terrainCtx.closePath();
-
-            if (isMountain && flightAlpha > 0.02) {
-                terrainCtx.fill();
+                if (flightAlpha > 0.01) {
+                    terrainCtx.fill();
+                }
+                terrainCtx.lineWidth = 0.8;
+                terrainCtx.strokeStyle = `rgba(${rgb}, ${lineAlpha.toFixed(3)})`;
+                terrainCtx.stroke();
+            } else {
+                const distFade = clamp(1 - Math.max(0, -item.depth - 220) / 1600, 0.14, 1);
+                const alpha = item.op * distFade * drapeVis;
+                terrainCtx.beginPath();
+                terrainCtx.moveTo(item.sx0, item.sy0);
+                terrainCtx.lineTo(item.sx1, item.sy1);
+                terrainCtx.lineWidth = item.sw;
+                terrainCtx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+                terrainCtx.stroke();
             }
-            terrainCtx.strokeStyle = `rgba(${rgb}, ${lineAlpha.toFixed(3)})`;
-            terrainCtx.stroke();
         }
     }
 
@@ -434,12 +542,14 @@ document.addEventListener("DOMContentLoaded", () => {
             Math.abs(camState.screenX - camTarget.screenX) < 0.4 &&
             Math.abs(camState.screenY - camTarget.screenY) < 0.4;
 
-        if (!settled) {
-            renderAtlasCamera(false);
+        const themeTransitioning = now < themeAnimUntil;
+
+        if (!settled || themeTransitioning) {
+            renderAtlasCamera();
             flightRaf = requestAnimationFrame(tickFlight);
         } else {
             Object.assign(camState, camTarget);
-            renderAtlasCamera(true);
+            renderAtlasCamera();
             flightRaf = null;
             lastFrameTime = 0;
         }
@@ -483,6 +593,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 .then(r => r.text())
                 .then(svgText => {
                     atlasCanvas.innerHTML = svgText;
+                    if (terrainMesh) {
+                        buildDrapedGeoglyphs();
+                    }
                     wakeFlight(true);
                 })
                 .catch(err => console.error('Atlas SVG load error:', err));
@@ -554,6 +667,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const invert = target.getAttribute('data-invert') === 'true';
 
         const { objScale, gridScale, plateScale } = computeKineticTransforms(renderScale);
+
+        if (lastInvertState !== null && lastInvertState !== invert && terrainMesh) {
+            themeAnimUntil = performance.now() + 900;
+        }
+        lastInvertState = invert;
 
         if (invert) {
             body.classList.add('invert');
