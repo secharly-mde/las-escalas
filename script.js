@@ -205,7 +205,21 @@ document.addEventListener("DOMContentLoaded", () => {
         return h;
     }
 
-    function initMountainTerrain() {
+    function seededRng(seedStr) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < seedStr.length; i++) {
+            h ^= seedStr.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return () => {
+            h += 0x6D2B79F5;
+            let t = Math.imul(h ^ (h >>> 15), 1 | h);
+            t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+
+    function initMountainTerrain(seedStr = 'las-escalas') {
         const cols = 68;
         const rows = 46;
         const minX = -600, maxX = 4200;
@@ -218,23 +232,52 @@ document.addEventListener("DOMContentLoaded", () => {
                 y: parseFloat(s.getAttribute('data-cam-y')) || 1200
             }));
 
-        // Refined architectural mountain relief (elegant CAD wireframe ridges framing the valleys, never overwhelming diagrams)
-        terrainPeaks = [
-            { x: 1380, y:  780, amp: 220, rx: 430, ry: 230, ang: -0.48 },
-            { x: 2260, y:  700, amp: 205, rx: 400, ry: 220, ang:  0.38 },
-            { x: 1240, y: 1460, amp: 195, rx: 370, ry: 240, ang:  0.58 },
-            { x: 2360, y: 1460, amp: 215, rx: 420, ry: 220, ang: -0.42 },
-            { x:  220, y: 1180, amp: 210, rx: 310, ry: 420, ang:  0.22 },
-            { x: 3420, y:  860, amp: 200, rx: 320, ry: 380, ang: -0.32 },
-            { x: 1840, y:  160, amp: 190, rx: 520, ry: 210, ang:  0.10 },
-            { x: 2100, y: 2320, amp: 185, rx: 480, ry: 220, ang: -0.20 },
-            { x:  380, y:  160, amp: 175, rx: 340, ry: 260, ang:  0.40 },
-            { x: 3320, y: 2240, amp: 185, rx: 340, ry: 260, ang: -0.50 },
-            { x:  960, y: 2360, amp: 170, rx: 380, ry: 230, ang:  0.28 },
-            { x: -180, y:  600, amp: 200, rx: 360, ry: 420, ang:  0.15 },
-            { x: 3820, y: 1620, amp: 200, rx: 360, ry: 420, ang: -0.25 },
-            { x: 1800, y: -260, amp: 215, rx: 640, ry: 260, ang:  0.05 },
+        // Generate a unique, deterministic mountain geography per chapter placed in the ridges between & around valleys
+        const rand = seededRng(seedStr);
+        terrainPeaks = [];
+
+        // 10 interior ridges placed in clear gaps away from station centers
+        let attempts = 0;
+        while (terrainPeaks.length < 10 && attempts < 140) {
+            attempts++;
+            const px = 180 + rand() * 3240;
+            const py = 160 + rand() * 2080;
+            let tooClose = false;
+            for (let k = 0; k < terrainPads.length; k++) {
+                if (Math.hypot(px - terrainPads[k].x, py - terrainPads[k].y) < 380) {
+                    tooClose = true;
+                    break;
+                }
+            }
+            if (!tooClose) {
+                terrainPeaks.push({
+                    x: px,
+                    y: py,
+                    amp: 165 + rand() * 65,
+                    rx: 320 + rand() * 190,
+                    ry: 190 + rand() * 150,
+                    ang: (rand() - 0.5) * 1.4
+                });
+            }
+        }
+        // 5 perimeter horizon ranges framing the edges of the Atlas
+        const perimeter = [
+            { x: -200, y: 500 + rand() * 1200 },
+            { x: 3820, y: 500 + rand() * 1200 },
+            { x: 1100 + rand() * 1400, y: -240 },
+            { x: 1100 + rand() * 1400, y: 2620 },
+            { x: 320 + rand() * 400, y: 2420 }
         ];
+        perimeter.forEach(p => {
+            terrainPeaks.push({
+                x: p.x,
+                y: p.y,
+                amp: 185 + rand() * 45,
+                rx: 420 + rand() * 200,
+                ry: 240 + rand() * 150,
+                ang: (rand() - 0.5) * 0.9
+            });
+        });
 
         const verts = [];
         for (let r = 0; r < rows; r++) {
@@ -258,58 +301,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
         terrainMesh = { verts, quads };
-    }
-
-    function buildDrapedGeoglyphs() {
-        drapedSegs = [];
-        if (!atlasCanvas || !terrainMesh) return;
-        const svg = atlasCanvas.querySelector('svg');
-        if (!svg) return;
-
-        // Sample geometry from all stations and flight paths directly into 3D terrain-draped segments
-        const rootCTM = svg.getScreenCTM();
-        const rootInv = rootCTM ? rootCTM.inverse() : null;
-        const shapes = svg.querySelectorAll('g[id^="placed-station-"] path, g[id^="placed-station-"] line, g[id^="placed-station-"] polyline, g[id^="placed-station-"] polygon, g[id^="placed-station-"] circle, g[id^="placed-station-"] ellipse, #atlas-paths path');
-
-        shapes.forEach(el => {
-            if (typeof el.getTotalLength !== 'function') return;
-            let len = 0;
-            try { len = el.getTotalLength(); } catch (e) { return; }
-            if (!len || len < 4) return;
-
-            const elCTM = el.getScreenCTM();
-            const m = (elCTM && rootInv) ? rootInv.multiply(elCTM) : null;
-            const sw = parseFloat(el.getAttribute('stroke-width')) || 1.4;
-            const op = parseFloat(el.getAttribute('opacity')) || 0.85;
-            const isDashed = !!el.getAttribute('stroke-dasharray');
-
-            // Adaptive step length so curves look silky over hills while staying super fast
-            const stepLen = isDashed ? 42 : 24;
-            const n = Math.max(2, Math.min(72, Math.ceil(len / stepLen)));
-
-            let prev = null;
-            for (let i = 0; i <= n; i++) {
-                const pt = el.getPointAtLength((i / n) * len);
-                const wx = m ? (pt.x * m.a + pt.y * m.c + m.e) : pt.x;
-                const wy = m ? (pt.x * m.b + pt.y * m.d + m.f) : pt.y;
-                const wz = sampleTerrainHeight(wx, wy) + 6; // Hover 6 units above terrain surface to prevent z-fighting
-                const cur = { x: wx, y: wy, z: wz };
-                if (prev) {
-                    if (!isDashed || (i % 2 === 1)) {
-                        drapedSegs.push({
-                            type: 1,
-                            p0: prev,
-                            p1: cur,
-                            sw: Math.min(2.6, Math.max(0.9, sw)),
-                            op: Math.min(0.95, Math.max(0.28, op)),
-                            sx0: 0, sy0: 0, sx1: 0, sy1: 0,
-                            depth: 0
-                        });
-                    }
-                }
-                prev = cur;
-            }
-        });
     }
 
     function resizeTerrainCanvas() {
@@ -540,14 +531,13 @@ document.addEventListener("DOMContentLoaded", () => {
             loupeReticle.className = 'loupe-reticle';
             atlasViewport.appendChild(loupeReticle);
 
-            if (atlasViewport.getAttribute('data-terrain') === 'mountains') {
-                terrainCanvas = document.createElement('canvas');
-                terrainCanvas.className = 'terrain-canvas';
-                atlasViewport.insertBefore(terrainCanvas, atlasCanvas);
-                terrainCtx = terrainCanvas.getContext('2d');
-                initMountainTerrain();
-                resizeTerrainCanvas();
-            }
+            // Enable unique procedural 3D CAD mountain relief on every Atlas chapter!
+            terrainCanvas = document.createElement('canvas');
+            terrainCanvas.className = 'terrain-canvas';
+            atlasViewport.insertBefore(terrainCanvas, atlasCanvas);
+            terrainCtx = terrainCanvas.getContext('2d');
+            initMountainTerrain(atlasUrl.split('?')[0]);
+            resizeTerrainCanvas();
 
             fetch(atlasUrl)
                 .then(r => r.text())
@@ -560,7 +550,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Add subtle minimal hint under frameless chapter hero title
+    // Add subtle minimal hint under frameless chapter hero title + click bottom-left HUD to return to map
     if (hasAtlas) {
         const heroSection = document.querySelector('.step.hero#portada');
         if (heroSection && heroSection.querySelector(':scope > h1') && !heroSection.querySelector('.hero-atlas-hint')) {
@@ -568,6 +558,12 @@ document.addEventListener("DOMContentLoaded", () => {
             hint.className = 'hero-atlas-hint';
             hint.textContent = 'ELEGÍ UN DIAGRAMA EN EL MAPA O DESPLAZÁ ↓';
             heroSection.appendChild(hint);
+        }
+        if (scrollIndicator && heroSection) {
+            scrollIndicator.addEventListener('click', () => {
+                if (isReadingMode || body.classList.contains('atlas-hero-view')) return;
+                heroSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
         }
     }
 
@@ -753,19 +749,26 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        // Update bottom-left indicator with real section progress
+        // Update bottom-left indicator with real section progress (click to fly back to overview map!)
         if (scrollIndicator) {
             const h2 = target.querySelector('h2 span') || target.querySelector('h2');
             if (target.classList.contains('hero')) {
                 scrollIndicator.textContent = 'DESPLAZAR ↓';
+                scrollIndicator.title = '';
             } else if (h2 && readableSteps.length > 0) {
                 const idx = readableSteps.indexOf(target);
                 const padIdx = String(idx + 1).padStart(2, '0');
                 const padTot = String(readableSteps.length).padStart(2, '0');
-                scrollIndicator.textContent = `${padIdx} / ${padTot} · ${h2.textContent.trim()}`;
+                scrollIndicator.textContent = hasAtlas
+                    ? `↑ MAPA · ${padIdx}/${padTot} · ${h2.textContent.trim()}`
+                    : `${padIdx} / ${padTot} · ${h2.textContent.trim()}`;
+                scrollIndicator.title = hasAtlas ? 'Volver al mapa general del capítulo' : '';
             } else {
                 const idx = steps.indexOf(target);
-                scrollIndicator.textContent = `${String(idx).padStart(2, '0')} / ${String(steps.length - 1).padStart(2, '0')}`;
+                scrollIndicator.textContent = hasAtlas
+                    ? `↑ MAPA · ${String(idx).padStart(2, '0')}/${String(steps.length - 1).padStart(2, '0')}`
+                    : `${String(idx).padStart(2, '0')} / ${String(steps.length - 1).padStart(2, '0')}`;
+                scrollIndicator.title = hasAtlas ? 'Volver al mapa general del capítulo' : '';
             }
         }
     }

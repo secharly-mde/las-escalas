@@ -1,180 +1,212 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 2400" width="3600" height="2400" preserveAspectRatio="xMidYMid meet">
-<g id="atlas-grid" opacity="0.11" stroke="currentColor" stroke-width="1">
-  <line x1="0" y1="0" x2="0" y2="2400"/>
-  <line x1="120" y1="0" x2="120" y2="2400" opacity="0.45"/>
-  <line x1="240" y1="0" x2="240" y2="2400" opacity="0.45"/>
-  <line x1="360" y1="0" x2="360" y2="2400" opacity="0.45"/>
-  <line x1="480" y1="0" x2="480" y2="2400" opacity="0.45"/>
-  <line x1="600" y1="0" x2="600" y2="2400"/>
-  <line x1="720" y1="0" x2="720" y2="2400" opacity="0.45"/>
-  <line x1="840" y1="0" x2="840" y2="2400" opacity="0.45"/>
-  <line x1="960" y1="0" x2="960" y2="2400" opacity="0.45"/>
-  <line x1="1080" y1="0" x2="1080" y2="2400" opacity="0.45"/>
-  <line x1="1200" y1="0" x2="1200" y2="2400"/>
-  <line x1="1320" y1="0" x2="1320" y2="2400" opacity="0.45"/>
-  <line x1="1440" y1="0" x2="1440" y2="2400" opacity="0.45"/>
-  <line x1="1560" y1="0" x2="1560" y2="2400" opacity="0.45"/>
-  <line x1="1680" y1="0" x2="1680" y2="2400" opacity="0.45"/>
-  <line x1="1800" y1="0" x2="1800" y2="2400"/>
-  <line x1="1920" y1="0" x2="1920" y2="2400" opacity="0.45"/>
-  <line x1="2040" y1="0" x2="2040" y2="2400" opacity="0.45"/>
-  <line x1="2160" y1="0" x2="2160" y2="2400" opacity="0.45"/>
-  <line x1="2280" y1="0" x2="2280" y2="2400" opacity="0.45"/>
-  <line x1="2400" y1="0" x2="2400" y2="2400"/>
-  <line x1="2520" y1="0" x2="2520" y2="2400" opacity="0.45"/>
-  <line x1="2640" y1="0" x2="2640" y2="2400" opacity="0.45"/>
-  <line x1="2760" y1="0" x2="2760" y2="2400" opacity="0.45"/>
-  <line x1="2880" y1="0" x2="2880" y2="2400" opacity="0.45"/>
-  <line x1="3000" y1="0" x2="3000" y2="2400"/>
-  <line x1="3120" y1="0" x2="3120" y2="2400" opacity="0.45"/>
-  <line x1="3240" y1="0" x2="3240" y2="2400" opacity="0.45"/>
-  <line x1="3360" y1="0" x2="3360" y2="2400" opacity="0.45"/>
-  <line x1="3480" y1="0" x2="3480" y2="2400" opacity="0.45"/>
-  <line x1="3600" y1="0" x2="3600" y2="2400"/>
-  <line x1="0" y1="0" x2="3600" y2="0"/>
-  <line x1="0" y1="120" x2="3600" y2="120" opacity="0.45"/>
-  <line x1="0" y1="240" x2="3600" y2="240" opacity="0.45"/>
-  <line x1="0" y1="360" x2="3600" y2="360" opacity="0.45"/>
-  <line x1="0" y1="480" x2="3600" y2="480" opacity="0.45"/>
-  <line x1="0" y1="600" x2="3600" y2="600"/>
-  <line x1="0" y1="720" x2="3600" y2="720" opacity="0.45"/>
-  <line x1="0" y1="840" x2="3600" y2="840" opacity="0.45"/>
-  <line x1="0" y1="960" x2="3600" y2="960" opacity="0.45"/>
-  <line x1="0" y1="1080" x2="3600" y2="1080" opacity="0.45"/>
-  <line x1="0" y1="1200" x2="3600" y2="1200"/>
-  <line x1="0" y1="1320" x2="3600" y2="1320" opacity="0.45"/>
-  <line x1="0" y1="1440" x2="3600" y2="1440" opacity="0.45"/>
-  <line x1="0" y1="1560" x2="3600" y2="1560" opacity="0.45"/>
-  <line x1="0" y1="1680" x2="3600" y2="1680" opacity="0.45"/>
-  <line x1="0" y1="1800" x2="3600" y2="1800"/>
-  <line x1="0" y1="1920" x2="3600" y2="1920" opacity="0.45"/>
-  <line x1="0" y1="2040" x2="3600" y2="2040" opacity="0.45"/>
-  <line x1="0" y1="2160" x2="3600" y2="2160" opacity="0.45"/>
-  <line x1="0" y1="2280" x2="3600" y2="2280" opacity="0.45"/>
-  <line x1="0" y1="2400" x2="3600" y2="2400"/>
+<g id="topo-survey" stroke="currentColor" fill="none" opacity="0.14" stroke-width="1">
+  <path d="M 212 220 L 228 220 M 220 212 L 220 228"/>
+  <path d="M 212 540 L 228 540 M 220 532 L 220 548"/>
+  <path d="M 212 860 L 228 860 M 220 852 L 220 868"/>
+  <path d="M 212 1180 L 228 1180 M 220 1172 L 220 1188"/>
+  <path d="M 212 1500 L 228 1500 M 220 1492 L 220 1508"/>
+  <path d="M 212 1820 L 228 1820 M 220 1812 L 220 1828"/>
+  <path d="M 212 2140 L 228 2140 M 220 2132 L 220 2148"/>
+  <path d="M 532 220 L 548 220 M 540 212 L 540 228"/>
+  <path d="M 532 540 L 548 540 M 540 532 L 540 548"/>
+  <path d="M 532 860 L 548 860 M 540 852 L 540 868"/>
+  <path d="M 532 1180 L 548 1180 M 540 1172 L 540 1188"/>
+  <path d="M 532 1500 L 548 1500 M 540 1492 L 540 1508"/>
+  <path d="M 532 1820 L 548 1820 M 540 1812 L 540 1828"/>
+  <path d="M 532 2140 L 548 2140 M 540 2132 L 540 2148"/>
+  <path d="M 852 220 L 868 220 M 860 212 L 860 228"/>
+  <path d="M 852 540 L 868 540 M 860 532 L 860 548"/>
+  <path d="M 852 860 L 868 860 M 860 852 L 860 868"/>
+  <path d="M 852 1180 L 868 1180 M 860 1172 L 860 1188"/>
+  <path d="M 852 1500 L 868 1500 M 860 1492 L 860 1508"/>
+  <path d="M 852 1820 L 868 1820 M 860 1812 L 860 1828"/>
+  <path d="M 852 2140 L 868 2140 M 860 2132 L 860 2148"/>
+  <path d="M 1172 220 L 1188 220 M 1180 212 L 1180 228"/>
+  <path d="M 1172 540 L 1188 540 M 1180 532 L 1180 548"/>
+  <path d="M 1172 860 L 1188 860 M 1180 852 L 1180 868"/>
+  <path d="M 1172 1180 L 1188 1180 M 1180 1172 L 1180 1188"/>
+  <path d="M 1172 1500 L 1188 1500 M 1180 1492 L 1180 1508"/>
+  <path d="M 1172 1820 L 1188 1820 M 1180 1812 L 1180 1828"/>
+  <path d="M 1172 2140 L 1188 2140 M 1180 2132 L 1180 2148"/>
+  <path d="M 1492 220 L 1508 220 M 1500 212 L 1500 228"/>
+  <path d="M 1492 540 L 1508 540 M 1500 532 L 1500 548"/>
+  <path d="M 1492 860 L 1508 860 M 1500 852 L 1500 868"/>
+  <path d="M 1492 1180 L 1508 1180 M 1500 1172 L 1500 1188"/>
+  <path d="M 1492 1500 L 1508 1500 M 1500 1492 L 1500 1508"/>
+  <path d="M 1492 1820 L 1508 1820 M 1500 1812 L 1500 1828"/>
+  <path d="M 1492 2140 L 1508 2140 M 1500 2132 L 1500 2148"/>
+  <path d="M 1812 220 L 1828 220 M 1820 212 L 1820 228"/>
+  <path d="M 1812 540 L 1828 540 M 1820 532 L 1820 548"/>
+  <path d="M 1812 860 L 1828 860 M 1820 852 L 1820 868"/>
+  <path d="M 1812 1180 L 1828 1180 M 1820 1172 L 1820 1188"/>
+  <path d="M 1812 1500 L 1828 1500 M 1820 1492 L 1820 1508"/>
+  <path d="M 1812 1820 L 1828 1820 M 1820 1812 L 1820 1828"/>
+  <path d="M 1812 2140 L 1828 2140 M 1820 2132 L 1820 2148"/>
+  <path d="M 2132 220 L 2148 220 M 2140 212 L 2140 228"/>
+  <path d="M 2132 540 L 2148 540 M 2140 532 L 2140 548"/>
+  <path d="M 2132 860 L 2148 860 M 2140 852 L 2140 868"/>
+  <path d="M 2132 1180 L 2148 1180 M 2140 1172 L 2140 1188"/>
+  <path d="M 2132 1500 L 2148 1500 M 2140 1492 L 2140 1508"/>
+  <path d="M 2132 1820 L 2148 1820 M 2140 1812 L 2140 1828"/>
+  <path d="M 2132 2140 L 2148 2140 M 2140 2132 L 2140 2148"/>
+  <path d="M 2452 220 L 2468 220 M 2460 212 L 2460 228"/>
+  <path d="M 2452 540 L 2468 540 M 2460 532 L 2460 548"/>
+  <path d="M 2452 860 L 2468 860 M 2460 852 L 2460 868"/>
+  <path d="M 2452 1180 L 2468 1180 M 2460 1172 L 2460 1188"/>
+  <path d="M 2452 1500 L 2468 1500 M 2460 1492 L 2460 1508"/>
+  <path d="M 2452 1820 L 2468 1820 M 2460 1812 L 2460 1828"/>
+  <path d="M 2452 2140 L 2468 2140 M 2460 2132 L 2460 2148"/>
+  <path d="M 2772 220 L 2788 220 M 2780 212 L 2780 228"/>
+  <path d="M 2772 540 L 2788 540 M 2780 532 L 2780 548"/>
+  <path d="M 2772 860 L 2788 860 M 2780 852 L 2780 868"/>
+  <path d="M 2772 1180 L 2788 1180 M 2780 1172 L 2780 1188"/>
+  <path d="M 2772 1500 L 2788 1500 M 2780 1492 L 2780 1508"/>
+  <path d="M 2772 1820 L 2788 1820 M 2780 1812 L 2780 1828"/>
+  <path d="M 2772 2140 L 2788 2140 M 2780 2132 L 2780 2148"/>
+  <path d="M 3092 220 L 3108 220 M 3100 212 L 3100 228"/>
+  <path d="M 3092 540 L 3108 540 M 3100 532 L 3100 548"/>
+  <path d="M 3092 860 L 3108 860 M 3100 852 L 3100 868"/>
+  <path d="M 3092 1180 L 3108 1180 M 3100 1172 L 3100 1188"/>
+  <path d="M 3092 1500 L 3108 1500 M 3100 1492 L 3100 1508"/>
+  <path d="M 3092 1820 L 3108 1820 M 3100 1812 L 3100 1828"/>
+  <path d="M 3092 2140 L 3108 2140 M 3100 2132 L 3100 2148"/>
+  <path d="M 3412 220 L 3428 220 M 3420 212 L 3420 228"/>
+  <path d="M 3412 540 L 3428 540 M 3420 532 L 3420 548"/>
+  <path d="M 3412 860 L 3428 860 M 3420 852 L 3420 868"/>
+  <path d="M 3412 1180 L 3428 1180 M 3420 1172 L 3420 1188"/>
+  <path d="M 3412 1500 L 3428 1500 M 3420 1492 L 3420 1508"/>
+  <path d="M 3412 1820 L 3428 1820 M 3420 1812 L 3420 1828"/>
+  <path d="M 3412 2140 L 3428 2140 M 3420 2132 L 3420 2148"/>
 </g>
-<g id="atlas-paths" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 10" opacity="0.26">
-  <path d="M 640 600 Q 1220.0 550.0, 1800 580 Q 2380.0 550.0, 2960 600 Q 1800.0 1150.0, 640 1780 Q 1220.0 1750.0, 1800 1800 Q 2380.0 1750.0, 2960 1780"/>
+<g id="atlas-paths" fill="none" stroke="currentColor" opacity="0.28">
+  <path d="M 668 521 Q 1607.7 1532.5 2936 1909" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="1704.8" cy="1373.8" r="3.5" fill="currentColor" opacity="0.55"/>
+  <path d="M 2936 1909 Q 2193.1 1387.5 1829 556" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="2287.8" cy="1310.0" r="3.5" fill="currentColor" opacity="0.55"/>
+  <path d="M 1829 556 Q 1119.5 1048.6 769 1838" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="1209.3" cy="1122.8" r="3.5" fill="currentColor" opacity="0.55"/>
+  <path d="M 769 1838 Q 1722.8 938.5 3005 665" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="1804.9" cy="1095.0" r="3.5" fill="currentColor" opacity="0.55"/>
+  <path d="M 3005 665 Q 2283.0 998.3 1839 1658" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="2352.5" cy="1079.9" r="3.5" fill="currentColor" opacity="0.55"/>
 </g>
+<g id="placed-station-1" transform="rotate(10 668 521)">
 <g stroke="currentColor" fill="none">
-  <rect x="260.0" y="370.0" width="760" height="460" stroke-width="1" opacity="0.22"/>
-  <text x="282.0" y="404.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">01 / BASHŌ · 17 MORAS (5-7-5)</text>
-  <text x="454.0" y="511.3" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">FURU IKE YA</text>
-  <line x1="470.0" y1="507.3" x2="900.0" y2="507.3" stroke-width="0.8" opacity="0.22"/>
-  <rect x="470.0" y="499.3" width="215.0" height="16" fill="currentColor" stroke-width="1.6"/>
-  <text x="914.0" y="511.3" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">5</text>
-  <text x="454.0" y="618.0" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.65">KAWAZU TOBIKOMU</text>
-  <line x1="470.0" y1="614.0" x2="900.0" y2="614.0" stroke-width="0.8" opacity="0.22"/>
-  <rect x="470.0" y="606.0" width="301.0" height="16" fill="none" stroke-width="1.6"/>
-  <text x="914.0" y="618.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">7</text>
-  <text x="454.0" y="724.7" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.65">MIZU NO OTO</text>
-  <line x1="470.0" y1="720.7" x2="900.0" y2="720.7" stroke-width="0.8" opacity="0.22"/>
-  <rect x="470.0" y="712.7" width="215.0" height="16" fill="none" stroke-width="1.6"/>
-  <text x="914.0" y="724.7" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">5</text>
+  <text x="668.0" y="319.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">01 / BASHŌ · 17 MORAS (5-7-5)</text>
+  <text x="482.0" y="432.3" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">FURU IKE YA</text>
+  <line x1="498.0" y1="428.3" x2="928.0" y2="428.3" stroke-width="0.8" opacity="0.22"/>
+  <rect x="498.0" y="420.3" width="215.0" height="16" fill="currentColor" stroke-width="1.6"/>
+  <text x="942.0" y="432.3" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">5</text>
+  <text x="482.0" y="539.0" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.65">KAWAZU TOBIKOMU</text>
+  <line x1="498.0" y1="535.0" x2="928.0" y2="535.0" stroke-width="0.8" opacity="0.22"/>
+  <rect x="498.0" y="527.0" width="301.0" height="16" fill="none" stroke-width="1.6"/>
+  <text x="942.0" y="539.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">7</text>
+  <text x="482.0" y="645.7" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.65">MIZU NO OTO</text>
+  <line x1="498.0" y1="641.7" x2="928.0" y2="641.7" stroke-width="0.8" opacity="0.22"/>
+  <rect x="498.0" y="633.7" width="215.0" height="16" fill="none" stroke-width="1.6"/>
+  <text x="942.0" y="645.7" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">5</text>
 </g>
-<g stroke="currentColor" fill="none">
-  <rect x="1420.0" y="350.0" width="760" height="460" stroke-width="1" opacity="0.22"/>
-  <text x="1442.0" y="384.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">02 / HEMINGWAY (1/8) · LISH / CARVER</text>
-  <text x="1614.0" y="491.3" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">LO DICHO</text>
-  <line x1="1630.0" y1="487.3" x2="2060.0" y2="487.3" stroke-width="0.8" opacity="0.22"/>
-  <rect x="1630.0" y="479.3" width="60.2" height="16" fill="currentColor" stroke-width="1.6"/>
-  <text x="2074.0" y="491.3" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">1/8</text>
-  <text x="1614.0" y="598.0" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.65">MASA SUMERGIDA</text>
-  <line x1="1630.0" y1="594.0" x2="2060.0" y2="594.0" stroke-width="0.8" opacity="0.22"/>
-  <rect x="1630.0" y="586.0" width="378.4" height="16" fill="none" stroke-width="1.6"/>
-  <text x="2074.0" y="598.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">7/8</text>
-  <text x="1614.0" y="704.7" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.65">PODA DE LISH</text>
-  <line x1="1630.0" y1="700.7" x2="2060.0" y2="700.7" stroke-width="0.8" opacity="0.22"/>
-  <rect x="1630.0" y="692.7" width="249.4" height="16" fill="none" stroke-width="1.6"/>
-  <text x="2074.0" y="704.7" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">-40%</text>
 </g>
+<g id="placed-station-2" transform="rotate(-12 2936 1909)">
 <g stroke="currentColor" fill="none">
-  <rect x="2580.0" y="370.0" width="760" height="460" stroke-width="1" opacity="0.22"/>
-  <text x="2602.0" y="404.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">03 / PROUST · KNAUSGÅRD · DILATACIÓN</text>
-  <line x1="2650.0" y1="765.0" x2="3280.0" y2="765.0" stroke-width="1.5" opacity="0.6"/>
-  <line x1="2650.0" y1="455.0" x2="2650.0" y2="765.0" stroke-width="1.5" opacity="0.6"/>
-  <line x1="2650.0" y1="687.5" x2="3280.0" y2="687.5" stroke-width="0.8" stroke-dasharray="4 7" opacity="0.18"/>
-  <line x1="2650.0" y1="610.0" x2="3280.0" y2="610.0" stroke-width="0.8" stroke-dasharray="4 7" opacity="0.18"/>
-  <line x1="2650.0" y1="532.5" x2="3280.0" y2="532.5" stroke-width="0.8" stroke-dasharray="4 7" opacity="0.18"/>
-  <polyline points="2650.0,610.0 2655.2,596.2 2660.5,582.7 2665.8,569.7 2671.0,557.3 2676.2,545.8 2681.5,535.5 2686.8,526.4 2692.0,518.7 2697.2,512.6 2702.5,508.2 2707.8,505.5 2713.0,504.6 2718.2,505.5 2723.5,508.2 2728.8,512.6 2734.0,518.7 2739.2,526.4 2744.5,535.5 2749.8,545.8 2755.0,557.3 2760.2,569.7 2765.5,582.7 2770.8,596.2 2776.0,610.0 2781.2,623.8 2786.5,637.3 2791.8,650.3 2797.0,662.7 2802.2,674.2 2807.5,684.5 2812.8,693.6 2818.0,701.3 2823.2,707.4 2828.5,711.8 2833.8,714.5 2839.0,715.4 2844.2,714.5 2849.5,711.8 2854.8,707.4 2860.0,701.3 2865.2,693.6 2870.5,684.5 2875.8,674.2 2881.0,662.7 2886.2,650.3 2891.5,637.3 2896.8,623.8 2902.0,610.0 2907.2,596.2 2912.5,582.7 2917.8,569.7 2923.0,557.3 2928.2,545.8 2933.5,535.5 2938.8,526.4 2944.0,518.7 2949.2,512.6 2954.5,508.2 2959.8,505.5 2965.0,504.6 2970.2,505.5 2975.5,508.2 2980.8,512.6 2986.0,518.7 2991.2,526.4 2996.5,535.5 3001.8,545.8 3007.0,557.3 3012.2,569.7 3017.5,582.7 3022.8,596.2 3028.0,610.0 3033.2,623.8 3038.5,637.3 3043.8,650.3 3049.0,662.7 3054.2,674.2 3059.5,684.5 3064.8,693.6 3070.0,701.3 3075.2,707.4 3080.5,711.8 3085.8,714.5 3091.0,715.4 3096.2,714.5 3101.5,711.8 3106.8,707.4 3112.0,701.3 3117.2,693.6 3122.5,684.5 3127.8,674.2 3133.0,662.7 3138.2,650.3 3143.5,637.3 3148.8,623.8 3154.0,610.0 3159.2,596.2 3164.5,582.7 3169.8,569.7 3175.0,557.3 3180.2,545.8 3185.5,535.5 3190.8,526.4 3196.0,518.7 3201.2,512.6 3206.5,508.2 3211.8,505.5 3217.0,504.6 3222.2,505.5 3227.5,508.2 3232.8,512.6 3238.0,518.7 3243.2,526.4 3248.5,535.5 3253.8,545.8 3259.0,557.3 3264.2,569.7 3269.5,582.7 3274.8,596.2 3280.0,610.0" stroke-width="2.2" opacity="0.9"/>
-  <circle cx="3280.0" cy="610.0" r="4" fill="currentColor" opacity="0.9"/>
-  <text x="3270.0" y="598.0" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.9">TIEMPO NARRATIVO</text>
-  <text x="2650.0" y="789.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.65">MINUTO</text>
-  <text x="2965.0" y="789.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.65">3.500 PÁGINAS</text>
-  <text x="3280.0" y="789.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.65">MEMORIA</text>
+  <text x="2936.0" y="1707.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">02 / HEMINGWAY (1/8) · CARVER / LISH</text>
+  <line x1="2636" y1="1867" x2="3236" y2="1867" stroke-width="1.6" stroke-dasharray="8 6" opacity="0.65"/>
+  <polygon points="2868,1867 2924,1775 2960,1805 2998,1867" stroke-width="2.4"/>
+  <polygon points="2868,1867 2771,1939 2818,2042 2918,2087 3046,2055 3108,1962 2998,1867" stroke-width="1.5" opacity="0.75"/>
+  <polyline points="2924,1775 2914,1867 2918,2087" stroke-width="1.0" opacity="0.4"/>
+  <polyline points="2771,1939 2914,1963 3108,1962" stroke-width="0.9" opacity="0.35"/>
+  <text x="3131" y="1823" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">LO DICHO · 1/8</text>
+  <text x="3131" y="1985" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.7">MASA SUMERGIDA · 7/8</text>
 </g>
-<g stroke="currentColor" fill="none">
-  <text x="282.0" y="1574.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">04 / SHAHRAZAD · RELATOS ENMARCADOS</text>
-  <rect x="313.2" y="1592.8" width="653.6" height="374.4" stroke-width="1.1" opacity="0.4"/>
-  <text x="323.2" y="1610.8" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.55">NOCHE 1</text>
-  <rect x="378.6" y="1630.2" width="522.9" height="299.5" stroke-width="1.4" opacity="0.55"/>
-  <text x="388.6" y="1648.2" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.7000000000000001">HISTORIA A</text>
-  <rect x="443.9" y="1667.7" width="392.2" height="224.6" stroke-width="1.7" opacity="0.7"/>
-  <text x="453.9" y="1685.7" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.85">HISTORIA B</text>
-  <rect x="509.3" y="1705.1" width="261.4" height="149.8" stroke-width="2.0" opacity="0.85"/>
-  <text x="519.3" y="1723.1" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">HISTORIA C</text>
-  <rect x="574.6" y="1742.6" width="130.7" height="74.9" stroke-width="2.5" opacity="1.0"/>
-  <text x="584.6" y="1760.6" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">1001</text>
-  <line x1="293.2" y1="1780" x2="986.8" y2="1780" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
-  <line x1="640" y1="1572.8" x2="640" y2="1987.2" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
-  <circle cx="640" cy="1780" r="18" stroke-width="1.2" opacity="0.7"/>
-  <circle cx="640" cy="1780" r="3" fill="currentColor"/>
 </g>
+<g id="placed-station-3" transform="rotate(8 1829 556)">
 <g stroke="currentColor" fill="none">
-  <text x="1442.0" y="1594.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">05 / BOLAÑO (2666) · DICKINSON</text>
-  <rect x="1499.3" y="1646.5" width="601.3" height="307.0" stroke-width="2.2" opacity="0.9"/>
-  <text x="1509.3" y="1664.5" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">VOLUMEN ÚNICO (1.100 P.)</text>
-  <rect x="1669.3" y="1725.1" width="261.4" height="149.8" stroke-width="1.8" opacity="0.85"/>
-  <text x="1679.3" y="1743.1" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">CRÍMENES</text>
-  <line x1="1453.2" y1="1800" x2="2146.8" y2="1800" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
-  <line x1="1800" y1="1592.8" x2="1800" y2="2007.2" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
-  <circle cx="1800" cy="1800" r="18" stroke-width="1.2" opacity="0.7"/>
-  <circle cx="1800" cy="1800" r="3" fill="currentColor"/>
+  <text x="1829.0" y="354.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">03 / PROUST · KNAUSGÅRD · DILATACIÓN</text>
+  <line x1="1579" y1="572" x2="2079" y2="572" stroke-width="1.0" opacity="0.35"/>
+  <line x1="1829" y1="417" x2="1829" y2="727" stroke-width="1.0" opacity="0.35"/>
+  <polyline points="1895.5,572.0 1896.6,574.2 1897.5,576.5 1898.2,578.7 1898.6,580.9 1898.7,583.1 1898.5,585.2 1897.9,587.3 1897.1,589.4 1895.9,591.4 1894.3,593.4 1892.4,595.3 1890.1,597.1 1887.5,598.9 1884.6,600.6 1881.5,602.2 1878.0,603.7 1874.3,605.2 1870.5,606.5 1866.4,607.8 1862.2,609.0 1858.0,610.0 1853.7,611.0 1849.3,611.9 1845.0,612.6 1840.8,613.2 1836.6,613.8 1832.5,614.2 1828.6,614.5 1824.9,614.6 1821.3,614.7 1817.9,614.6 1814.7,614.5 1811.7,614.2 1808.9,613.8 1806.3,613.2 1803.9,612.6 1801.7,611.9 1799.6,611.0 1797.6,610.0 1795.8,609.0 1794.0,607.8 1792.3,606.5 1790.6,605.2 1789.0,603.7 1787.4,602.2 1785.8,600.6 1784.2,598.9 1782.5,597.1 1780.8,595.3 1779.1,593.4 1777.4,591.4 1775.6,589.4 1773.8,587.3 1772.0,585.2 1770.2,583.1 1768.5,580.9 1766.8,578.7 1765.2,576.5 1763.8,574.2 1762.5,572.0 1761.4,569.8 1760.5,567.5 1759.8,565.3 1759.4,563.1 1759.3,560.9 1759.5,558.8 1760.1,556.7 1760.9,554.6 1762.1,552.6 1763.7,550.6 1765.6,548.7 1767.9,546.9 1770.5,545.1 1773.4,543.4 1776.5,541.8 1780.0,540.3 1783.7,538.8 1787.5,537.5 1791.6,536.2 1795.8,535.0 1800.0,534.0 1804.3,533.0 1808.7,532.1 1813.0,531.4 1817.2,530.8 1821.4,530.2 1825.5,529.8 1829.4,529.5 1833.1,529.4 1836.7,529.3 1840.1,529.4 1843.3,529.5 1846.3,529.8 1849.1,530.2 1851.7,530.8 1854.1,531.4 1856.3,532.1 1858.4,533.0 1860.4,534.0 1862.2,535.0 1864.0,536.2 1865.7,537.5 1867.4,538.8 1869.0,540.3 1870.6,541.8 1872.2,543.4 1873.8,545.1 1875.5,546.9 1877.2,548.7 1878.9,550.6 1880.6,552.6 1882.4,554.6 1884.2,556.7 1886.0,558.8 1887.8,560.9 1889.5,563.1 1891.2,565.3 1892.8,567.5 1894.2,569.8 1895.5,572.0" stroke-width="1.1" opacity="0.45"/>
+  <polyline points="1946.8,572.0 1948.8,576.0 1950.4,579.9 1951.5,583.8 1952.2,587.7 1952.4,591.6 1952.1,595.4 1951.1,599.1 1949.6,602.8 1947.4,606.3 1944.7,609.8 1941.3,613.2 1937.3,616.5 1932.7,619.6 1927.6,622.6 1921.9,625.5 1915.8,628.2 1909.3,630.8 1902.5,633.2 1895.3,635.4 1887.9,637.5 1880.3,639.4 1872.7,641.1 1865.0,642.6 1857.4,643.9 1849.8,645.1 1842.5,646.0 1835.3,646.7 1828.3,647.2 1821.7,647.5 1815.4,647.6 1809.4,647.5 1803.7,647.2 1798.4,646.7 1793.5,646.0 1788.9,645.1 1784.6,643.9 1780.6,642.6 1776.9,641.1 1773.4,639.4 1770.1,637.5 1767.0,635.4 1764.0,633.2 1761.1,630.8 1758.2,628.2 1755.3,625.5 1752.5,622.6 1749.6,619.6 1746.7,616.5 1743.7,613.2 1740.6,609.8 1737.5,606.3 1734.4,602.8 1731.2,599.1 1728.0,595.4 1724.9,591.6 1721.8,587.7 1718.8,583.8 1716.1,579.9 1713.5,576.0 1711.2,572.0 1709.2,568.0 1707.6,564.1 1706.5,560.2 1705.8,556.3 1705.6,552.4 1705.9,548.6 1706.9,544.9 1708.4,541.2 1710.6,537.7 1713.3,534.2 1716.7,530.8 1720.7,527.5 1725.3,524.4 1730.4,521.4 1736.1,518.5 1742.2,515.8 1748.7,513.2 1755.5,510.8 1762.7,508.6 1770.1,506.5 1777.7,504.6 1785.3,502.9 1793.0,501.4 1800.6,500.1 1808.2,498.9 1815.5,498.0 1822.7,497.3 1829.7,496.8 1836.3,496.5 1842.6,496.4 1848.6,496.5 1854.3,496.8 1859.6,497.3 1864.5,498.0 1869.1,498.9 1873.4,500.1 1877.4,501.4 1881.1,502.9 1884.6,504.6 1887.9,506.5 1891.0,508.6 1894.0,510.8 1896.9,513.2 1899.8,515.8 1902.7,518.5 1905.5,521.4 1908.4,524.4 1911.3,527.5 1914.3,530.8 1917.4,534.2 1920.5,537.7 1923.6,541.2 1926.8,544.9 1930.0,548.6 1933.1,552.4 1936.2,556.3 1939.2,560.2 1941.9,564.1 1944.5,568.0 1946.8,572.0" stroke-width="1.1" opacity="0.45"/>
+  <polyline points="1996.2,572.0 1999.0,577.6 2001.3,583.2 2002.9,588.8 2003.9,594.3 2004.2,599.8 2003.7,605.2 2002.3,610.5 2000.2,615.7 1997.1,620.7 1993.2,625.7 1988.3,630.5 1982.7,635.1 1976.2,639.6 1968.9,643.8 1960.9,647.9 1952.3,651.8 1943.0,655.4 1933.3,658.9 1923.1,662.0 1912.6,665.0 1901.9,667.7 1891.0,670.1 1880.1,672.2 1869.3,674.1 1858.6,675.7 1848.1,677.0 1837.9,678.0 1828.1,678.8 1818.6,679.2 1809.6,679.4 1801.1,679.2 1793.1,678.8 1785.6,678.0 1778.6,677.0 1772.0,675.7 1766.0,674.1 1760.3,672.2 1755.0,670.1 1750.1,667.7 1745.4,665.0 1741.0,662.0 1736.7,658.9 1732.6,655.4 1728.5,651.8 1724.5,647.9 1720.4,643.8 1716.3,639.6 1712.1,635.1 1707.9,630.5 1703.6,625.7 1699.1,620.7 1694.7,615.7 1690.2,610.5 1685.6,605.2 1681.2,599.8 1676.8,594.3 1672.6,588.8 1668.7,583.2 1665.1,577.6 1661.8,572.0 1659.0,566.4 1656.7,560.8 1655.1,555.2 1654.1,549.7 1653.8,544.2 1654.3,538.8 1655.7,533.5 1657.8,528.3 1660.9,523.3 1664.8,518.3 1669.7,513.5 1675.3,508.9 1681.8,504.4 1689.1,500.2 1697.1,496.1 1705.7,492.2 1715.0,488.6 1724.7,485.1 1734.9,482.0 1745.4,479.0 1756.1,476.3 1767.0,473.9 1777.9,471.8 1788.7,469.9 1799.4,468.3 1809.9,467.0 1820.1,466.0 1829.9,465.2 1839.4,464.8 1848.4,464.6 1856.9,464.8 1864.9,465.2 1872.4,466.0 1879.4,467.0 1886.0,468.3 1892.0,469.9 1897.7,471.8 1903.0,473.9 1907.9,476.3 1912.6,479.0 1917.0,482.0 1921.3,485.1 1925.4,488.6 1929.5,492.2 1933.5,496.1 1937.6,500.2 1941.7,504.4 1945.9,508.9 1950.1,513.5 1954.4,518.3 1958.9,523.3 1963.3,528.3 1967.8,533.5 1972.4,538.8 1976.8,544.2 1981.2,549.7 1985.4,555.2 1989.3,560.8 1992.9,566.4 1996.2,572.0" stroke-width="2.0" opacity="0.92"/>
+  <polyline points="2041.8,572.0 2045.4,579.2 2048.2,586.3 2050.4,593.4 2051.6,600.4 2052.0,607.4 2051.3,614.2 2049.6,621.0 2046.8,627.6 2042.9,634.0 2037.9,640.3 2031.8,646.4 2024.6,652.3 2016.3,658.0 2007.1,663.4 1996.9,668.6 1985.9,673.5 1974.1,678.2 1961.7,682.5 1948.8,686.6 1935.4,690.3 1921.8,693.7 1907.9,696.8 1894.1,699.6 1880.3,702.0 1866.7,704.0 1853.3,705.7 1840.3,707.0 1827.8,707.9 1815.8,708.5 1804.4,708.6 1793.5,708.5 1783.3,707.9 1773.8,707.0 1764.8,705.7 1756.5,704.0 1748.8,702.0 1741.6,699.6 1734.8,696.8 1728.5,693.7 1722.6,690.3 1717.0,686.6 1711.5,682.5 1706.3,678.2 1701.1,673.5 1696.0,668.6 1690.8,663.4 1685.6,658.0 1680.3,652.3 1674.9,646.4 1669.3,640.3 1663.7,634.0 1658.0,627.6 1652.3,621.0 1646.5,614.2 1640.9,607.4 1635.3,600.4 1630.0,593.4 1625.0,586.3 1620.3,579.2 1616.2,572.0 1612.6,564.8 1609.8,557.7 1607.6,550.6 1606.4,543.6 1606.0,536.6 1606.7,529.8 1608.4,523.0 1611.2,516.4 1615.1,510.0 1620.1,503.7 1626.2,497.6 1633.4,491.7 1641.7,486.0 1650.9,480.6 1661.1,475.4 1672.1,470.5 1683.9,465.8 1696.3,461.5 1709.2,457.4 1722.6,453.7 1736.2,450.3 1750.1,447.2 1763.9,444.4 1777.7,442.0 1791.3,440.0 1804.7,438.3 1817.7,437.0 1830.2,436.1 1842.2,435.5 1853.6,435.4 1864.5,435.5 1874.7,436.1 1884.2,437.0 1893.2,438.3 1901.5,440.0 1909.2,442.0 1916.4,444.4 1923.2,447.2 1929.5,450.3 1935.4,453.7 1941.0,457.4 1946.5,461.5 1951.7,465.8 1956.9,470.5 1962.0,475.4 1967.2,480.6 1972.4,486.0 1977.7,491.7 1983.1,497.6 1988.7,503.7 1994.3,510.0 2000.0,516.4 2005.7,523.0 2011.5,529.8 2017.1,536.6 2022.7,543.6 2028.0,550.6 2033.0,557.7 2037.7,564.8 2041.8,572.0" stroke-width="1.1" opacity="0.45"/>
 </g>
+</g>
+<g id="placed-station-4" transform="rotate(-11 769 1838)">
 <g stroke="currentColor" fill="none">
-  <rect x="2570.0" y="1570.0" width="780" height="420" stroke-width="1" opacity="0.22"/>
-  <text x="2592.0" y="1604.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">06 / REGÍMENES DE ATENCIÓN</text>
-  <line x1="2630.0" y1="1795" x2="3290.0" y2="1795" stroke-width="2.0"/>
-  <line x1="2630.0" y1="1783" x2="2630.0" y2="1807" stroke-width="1" opacity="0.4"/>
-  <line x1="2663.0" y1="1789" x2="2663.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="2696.0" y1="1789" x2="2696.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="2729.0" y1="1789" x2="2729.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="2762.0" y1="1789" x2="2762.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="2795.0" y1="1783" x2="2795.0" y2="1807" stroke-width="1" opacity="0.4"/>
-  <line x1="2828.0" y1="1789" x2="2828.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="2861.0" y1="1789" x2="2861.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="2894.0" y1="1789" x2="2894.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="2927.0" y1="1789" x2="2927.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="2960.0" y1="1783" x2="2960.0" y2="1807" stroke-width="1" opacity="0.4"/>
-  <line x1="2993.0" y1="1789" x2="2993.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="3026.0" y1="1789" x2="3026.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="3059.0" y1="1789" x2="3059.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="3092.0" y1="1789" x2="3092.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="3125.0" y1="1783" x2="3125.0" y2="1807" stroke-width="1" opacity="0.4"/>
-  <line x1="3158.0" y1="1789" x2="3158.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="3191.0" y1="1789" x2="3191.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="3224.0" y1="1789" x2="3224.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="3257.0" y1="1789" x2="3257.0" y2="1801" stroke-width="1" opacity="0.4"/>
-  <line x1="3290.0" y1="1783" x2="3290.0" y2="1807" stroke-width="1" opacity="0.4"/>
-  <line x1="2682.8" y1="1795" x2="2682.8" y2="1730" stroke-width="1" opacity="0.6"/>
-  <text x="2682.8" y="1719" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">MITO 8 S</text>
-  <line x1="2682.8" y1="1795" x2="2682.8" y2="1860" stroke-width="1" opacity="0.6"/>
-  <text x="2682.8" y="1879" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">FLUJO</text>
-  <circle cx="2682.8" cy="1795" r="4" fill="none" stroke-width="1.8"/>
-  <line x1="2775.2" y1="1795" x2="2775.2" y2="1730" stroke-width="1" opacity="0.6"/>
-  <text x="2775.2" y="1719" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">HAIKU</text>
-  <line x1="2775.2" y1="1795" x2="2775.2" y2="1860" stroke-width="1" opacity="0.6"/>
-  <text x="2775.2" y="1879" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">10 S</text>
-  <circle cx="2775.2" cy="1795" r="6" fill="currentColor" stroke-width="1.8"/>
-  <line x1="3059.0" y1="1795" x2="3059.0" y2="1730" stroke-width="1" opacity="0.6"/>
-  <text x="3059.0" y="1719" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">NOVELA</text>
-  <line x1="3059.0" y1="1795" x2="3059.0" y2="1860" stroke-width="1" opacity="0.6"/>
-  <text x="3059.0" y="1879" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">20 H</text>
-  <circle cx="3059.0" cy="1795" r="6" fill="currentColor" stroke-width="1.8"/>
-  <line x1="3250.4" y1="1795" x2="3250.4" y2="1730" stroke-width="1" opacity="0.6"/>
-  <text x="3250.4" y="1719" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">RESONANCIA</text>
-  <line x1="3250.4" y1="1795" x2="3250.4" y2="1860" stroke-width="1" opacity="0.6"/>
-  <text x="3250.4" y="1879" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">AÑOS</text>
-  <circle cx="3250.4" cy="1795" r="4" fill="none" stroke-width="1.8"/>
+  <text x="769.0" y="1626.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">04 / SHAHRAZAD · RELATOS ENMARCADOS</text>
+  <rect x="442.2" y="1650.8" width="653.6" height="374.4" stroke-width="1.1" opacity="0.4"/>
+  <text x="452.2" y="1668.8" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.55">NOCHE 1</text>
+  <rect x="507.6" y="1688.2" width="522.9" height="299.5" stroke-width="1.4" opacity="0.55"/>
+  <text x="517.6" y="1706.2" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.7000000000000001">HISTORIA A</text>
+  <rect x="572.9" y="1725.7" width="392.2" height="224.6" stroke-width="1.7" opacity="0.7"/>
+  <text x="582.9" y="1743.7" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.85">HISTORIA B</text>
+  <rect x="638.3" y="1763.1" width="261.4" height="149.8" stroke-width="2.0" opacity="0.85"/>
+  <text x="648.3" y="1781.1" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">HISTORIA C</text>
+  <rect x="703.6" y="1800.6" width="130.7" height="74.9" stroke-width="2.5" opacity="1.0"/>
+  <text x="713.6" y="1818.6" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">1001</text>
+  <line x1="422.2" y1="1838" x2="1115.8" y2="1838" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
+  <line x1="769" y1="1630.8" x2="769" y2="2045.2" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
+  <circle cx="769" cy="1838" r="18" stroke-width="1.2" opacity="0.7"/>
+  <circle cx="769" cy="1838" r="3" fill="currentColor"/>
+</g>
+</g>
+<g id="placed-station-5" transform="rotate(12 3005 665)">
+<g stroke="currentColor" fill="none">
+  <text x="3005.0" y="473.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">05 / BOLAÑO (2666) · DICKINSON</text>
+  <line x1="2725" y1="681" x2="2945" y2="681" stroke-width="2.2"/>
+  <circle cx="2945" cy="681" r="6" fill="currentColor"/>
+  <path d="M 2945 681 C 3040 673, 3085 571, 3275 571" stroke-width="2.4"/>
+  <polygon points="3275,571 3261,564 3261,578" fill="currentColor"/>
+  <text x="3275" y="553" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.92">VOLUMEN TOTAL</text>
+  <path d="M 2945 681 C 3040 689, 3085 791, 3275 791" stroke-width="1.6" stroke-dasharray="7 6" opacity="0.8"/>
+  <path d="M 3235 791 Q 3065 836, 2957 695" stroke-width="1.1" stroke-dasharray="4 6" opacity="0.5"/>
+  <text x="3275" y="817" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.72">FRAGMENTOS EN EL CAJÓN</text>
+</g>
+</g>
+<g id="placed-station-6" transform="rotate(-6 1839 1658)">
+<g stroke="currentColor" fill="none">
+  <text x="1839.0" y="1476.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">06 / REGÍMENES DE ATENCIÓN</text>
+  <line x1="1509.0" y1="1673" x2="2169.0" y2="1673" stroke-width="2.0"/>
+  <line x1="1509.0" y1="1661" x2="1509.0" y2="1685" stroke-width="1" opacity="0.4"/>
+  <line x1="1542.0" y1="1667" x2="1542.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="1575.0" y1="1667" x2="1575.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="1608.0" y1="1667" x2="1608.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="1641.0" y1="1667" x2="1641.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="1674.0" y1="1661" x2="1674.0" y2="1685" stroke-width="1" opacity="0.4"/>
+  <line x1="1707.0" y1="1667" x2="1707.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="1740.0" y1="1667" x2="1740.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="1773.0" y1="1667" x2="1773.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="1806.0" y1="1667" x2="1806.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="1839.0" y1="1661" x2="1839.0" y2="1685" stroke-width="1" opacity="0.4"/>
+  <line x1="1872.0" y1="1667" x2="1872.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="1905.0" y1="1667" x2="1905.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="1938.0" y1="1667" x2="1938.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="1971.0" y1="1667" x2="1971.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="2004.0" y1="1661" x2="2004.0" y2="1685" stroke-width="1" opacity="0.4"/>
+  <line x1="2037.0" y1="1667" x2="2037.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="2070.0" y1="1667" x2="2070.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="2103.0" y1="1667" x2="2103.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="2136.0" y1="1667" x2="2136.0" y2="1679" stroke-width="1" opacity="0.4"/>
+  <line x1="2169.0" y1="1661" x2="2169.0" y2="1685" stroke-width="1" opacity="0.4"/>
+  <line x1="1561.8" y1="1673" x2="1561.8" y2="1608" stroke-width="1" opacity="0.6"/>
+  <text x="1561.8" y="1597" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">MITO 8 S</text>
+  <line x1="1561.8" y1="1673" x2="1561.8" y2="1738" stroke-width="1" opacity="0.6"/>
+  <text x="1561.8" y="1757" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">FLUJO</text>
+  <circle cx="1561.8" cy="1673" r="4" fill="none" stroke-width="1.8"/>
+  <line x1="1654.2" y1="1673" x2="1654.2" y2="1608" stroke-width="1" opacity="0.6"/>
+  <text x="1654.2" y="1597" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">HAIKU</text>
+  <line x1="1654.2" y1="1673" x2="1654.2" y2="1738" stroke-width="1" opacity="0.6"/>
+  <text x="1654.2" y="1757" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">10 S</text>
+  <circle cx="1654.2" cy="1673" r="6" fill="currentColor" stroke-width="1.8"/>
+  <line x1="1938.0" y1="1673" x2="1938.0" y2="1608" stroke-width="1" opacity="0.6"/>
+  <text x="1938.0" y="1597" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">NOVELA</text>
+  <line x1="1938.0" y1="1673" x2="1938.0" y2="1738" stroke-width="1" opacity="0.6"/>
+  <text x="1938.0" y="1757" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">20 H</text>
+  <circle cx="1938.0" cy="1673" r="6" fill="currentColor" stroke-width="1.8"/>
+  <line x1="2129.4" y1="1673" x2="2129.4" y2="1608" stroke-width="1" opacity="0.6"/>
+  <text x="2129.4" y="1597" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">RESONANCIA</text>
+  <line x1="2129.4" y1="1673" x2="2129.4" y2="1738" stroke-width="1" opacity="0.6"/>
+  <text x="2129.4" y="1757" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">AÑOS</text>
+  <circle cx="2129.4" cy="1673" r="4" fill="none" stroke-width="1.8"/>
+</g>
 </g>
 </svg>

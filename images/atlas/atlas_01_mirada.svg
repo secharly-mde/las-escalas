@@ -1,279 +1,332 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 2400" width="3600" height="2400" preserveAspectRatio="xMidYMid meet">
-<g id="atlas-grid" opacity="0.11" stroke="currentColor" stroke-width="1">
-  <line x1="0" y1="0" x2="0" y2="2400"/>
-  <line x1="120" y1="0" x2="120" y2="2400" opacity="0.45"/>
-  <line x1="240" y1="0" x2="240" y2="2400" opacity="0.45"/>
-  <line x1="360" y1="0" x2="360" y2="2400" opacity="0.45"/>
-  <line x1="480" y1="0" x2="480" y2="2400" opacity="0.45"/>
-  <line x1="600" y1="0" x2="600" y2="2400"/>
-  <line x1="720" y1="0" x2="720" y2="2400" opacity="0.45"/>
-  <line x1="840" y1="0" x2="840" y2="2400" opacity="0.45"/>
-  <line x1="960" y1="0" x2="960" y2="2400" opacity="0.45"/>
-  <line x1="1080" y1="0" x2="1080" y2="2400" opacity="0.45"/>
-  <line x1="1200" y1="0" x2="1200" y2="2400"/>
-  <line x1="1320" y1="0" x2="1320" y2="2400" opacity="0.45"/>
-  <line x1="1440" y1="0" x2="1440" y2="2400" opacity="0.45"/>
-  <line x1="1560" y1="0" x2="1560" y2="2400" opacity="0.45"/>
-  <line x1="1680" y1="0" x2="1680" y2="2400" opacity="0.45"/>
-  <line x1="1800" y1="0" x2="1800" y2="2400"/>
-  <line x1="1920" y1="0" x2="1920" y2="2400" opacity="0.45"/>
-  <line x1="2040" y1="0" x2="2040" y2="2400" opacity="0.45"/>
-  <line x1="2160" y1="0" x2="2160" y2="2400" opacity="0.45"/>
-  <line x1="2280" y1="0" x2="2280" y2="2400" opacity="0.45"/>
-  <line x1="2400" y1="0" x2="2400" y2="2400"/>
-  <line x1="2520" y1="0" x2="2520" y2="2400" opacity="0.45"/>
-  <line x1="2640" y1="0" x2="2640" y2="2400" opacity="0.45"/>
-  <line x1="2760" y1="0" x2="2760" y2="2400" opacity="0.45"/>
-  <line x1="2880" y1="0" x2="2880" y2="2400" opacity="0.45"/>
-  <line x1="3000" y1="0" x2="3000" y2="2400"/>
-  <line x1="3120" y1="0" x2="3120" y2="2400" opacity="0.45"/>
-  <line x1="3240" y1="0" x2="3240" y2="2400" opacity="0.45"/>
-  <line x1="3360" y1="0" x2="3360" y2="2400" opacity="0.45"/>
-  <line x1="3480" y1="0" x2="3480" y2="2400" opacity="0.45"/>
-  <line x1="3600" y1="0" x2="3600" y2="2400"/>
-  <line x1="0" y1="0" x2="3600" y2="0"/>
-  <line x1="0" y1="120" x2="3600" y2="120" opacity="0.45"/>
-  <line x1="0" y1="240" x2="3600" y2="240" opacity="0.45"/>
-  <line x1="0" y1="360" x2="3600" y2="360" opacity="0.45"/>
-  <line x1="0" y1="480" x2="3600" y2="480" opacity="0.45"/>
-  <line x1="0" y1="600" x2="3600" y2="600"/>
-  <line x1="0" y1="720" x2="3600" y2="720" opacity="0.45"/>
-  <line x1="0" y1="840" x2="3600" y2="840" opacity="0.45"/>
-  <line x1="0" y1="960" x2="3600" y2="960" opacity="0.45"/>
-  <line x1="0" y1="1080" x2="3600" y2="1080" opacity="0.45"/>
-  <line x1="0" y1="1200" x2="3600" y2="1200"/>
-  <line x1="0" y1="1320" x2="3600" y2="1320" opacity="0.45"/>
-  <line x1="0" y1="1440" x2="3600" y2="1440" opacity="0.45"/>
-  <line x1="0" y1="1560" x2="3600" y2="1560" opacity="0.45"/>
-  <line x1="0" y1="1680" x2="3600" y2="1680" opacity="0.45"/>
-  <line x1="0" y1="1800" x2="3600" y2="1800"/>
-  <line x1="0" y1="1920" x2="3600" y2="1920" opacity="0.45"/>
-  <line x1="0" y1="2040" x2="3600" y2="2040" opacity="0.45"/>
-  <line x1="0" y1="2160" x2="3600" y2="2160" opacity="0.45"/>
-  <line x1="0" y1="2280" x2="3600" y2="2280" opacity="0.45"/>
-  <line x1="0" y1="2400" x2="3600" y2="2400"/>
+<g id="topo-survey" stroke="currentColor" fill="none" opacity="0.14" stroke-width="1">
+  <path d="M 212 220 L 228 220 M 220 212 L 220 228"/>
+  <path d="M 212 540 L 228 540 M 220 532 L 220 548"/>
+  <path d="M 212 860 L 228 860 M 220 852 L 220 868"/>
+  <path d="M 212 1180 L 228 1180 M 220 1172 L 220 1188"/>
+  <path d="M 212 1500 L 228 1500 M 220 1492 L 220 1508"/>
+  <path d="M 212 1820 L 228 1820 M 220 1812 L 220 1828"/>
+  <path d="M 212 2140 L 228 2140 M 220 2132 L 220 2148"/>
+  <path d="M 532 220 L 548 220 M 540 212 L 540 228"/>
+  <path d="M 532 540 L 548 540 M 540 532 L 540 548"/>
+  <path d="M 532 860 L 548 860 M 540 852 L 540 868"/>
+  <path d="M 532 1180 L 548 1180 M 540 1172 L 540 1188"/>
+  <path d="M 532 1500 L 548 1500 M 540 1492 L 540 1508"/>
+  <path d="M 532 1820 L 548 1820 M 540 1812 L 540 1828"/>
+  <path d="M 532 2140 L 548 2140 M 540 2132 L 540 2148"/>
+  <path d="M 852 220 L 868 220 M 860 212 L 860 228"/>
+  <path d="M 852 540 L 868 540 M 860 532 L 860 548"/>
+  <path d="M 852 860 L 868 860 M 860 852 L 860 868"/>
+  <path d="M 852 1180 L 868 1180 M 860 1172 L 860 1188"/>
+  <path d="M 852 1500 L 868 1500 M 860 1492 L 860 1508"/>
+  <path d="M 852 1820 L 868 1820 M 860 1812 L 860 1828"/>
+  <path d="M 852 2140 L 868 2140 M 860 2132 L 860 2148"/>
+  <path d="M 1172 220 L 1188 220 M 1180 212 L 1180 228"/>
+  <path d="M 1172 540 L 1188 540 M 1180 532 L 1180 548"/>
+  <path d="M 1172 860 L 1188 860 M 1180 852 L 1180 868"/>
+  <path d="M 1172 1180 L 1188 1180 M 1180 1172 L 1180 1188"/>
+  <path d="M 1172 1500 L 1188 1500 M 1180 1492 L 1180 1508"/>
+  <path d="M 1172 1820 L 1188 1820 M 1180 1812 L 1180 1828"/>
+  <path d="M 1172 2140 L 1188 2140 M 1180 2132 L 1180 2148"/>
+  <path d="M 1492 220 L 1508 220 M 1500 212 L 1500 228"/>
+  <path d="M 1492 540 L 1508 540 M 1500 532 L 1500 548"/>
+  <path d="M 1492 860 L 1508 860 M 1500 852 L 1500 868"/>
+  <path d="M 1492 1180 L 1508 1180 M 1500 1172 L 1500 1188"/>
+  <path d="M 1492 1500 L 1508 1500 M 1500 1492 L 1500 1508"/>
+  <path d="M 1492 1820 L 1508 1820 M 1500 1812 L 1500 1828"/>
+  <path d="M 1492 2140 L 1508 2140 M 1500 2132 L 1500 2148"/>
+  <path d="M 1812 220 L 1828 220 M 1820 212 L 1820 228"/>
+  <path d="M 1812 540 L 1828 540 M 1820 532 L 1820 548"/>
+  <path d="M 1812 860 L 1828 860 M 1820 852 L 1820 868"/>
+  <path d="M 1812 1180 L 1828 1180 M 1820 1172 L 1820 1188"/>
+  <path d="M 1812 1500 L 1828 1500 M 1820 1492 L 1820 1508"/>
+  <path d="M 1812 1820 L 1828 1820 M 1820 1812 L 1820 1828"/>
+  <path d="M 1812 2140 L 1828 2140 M 1820 2132 L 1820 2148"/>
+  <path d="M 2132 220 L 2148 220 M 2140 212 L 2140 228"/>
+  <path d="M 2132 540 L 2148 540 M 2140 532 L 2140 548"/>
+  <path d="M 2132 860 L 2148 860 M 2140 852 L 2140 868"/>
+  <path d="M 2132 1180 L 2148 1180 M 2140 1172 L 2140 1188"/>
+  <path d="M 2132 1500 L 2148 1500 M 2140 1492 L 2140 1508"/>
+  <path d="M 2132 1820 L 2148 1820 M 2140 1812 L 2140 1828"/>
+  <path d="M 2132 2140 L 2148 2140 M 2140 2132 L 2140 2148"/>
+  <path d="M 2452 220 L 2468 220 M 2460 212 L 2460 228"/>
+  <path d="M 2452 540 L 2468 540 M 2460 532 L 2460 548"/>
+  <path d="M 2452 860 L 2468 860 M 2460 852 L 2460 868"/>
+  <path d="M 2452 1180 L 2468 1180 M 2460 1172 L 2460 1188"/>
+  <path d="M 2452 1500 L 2468 1500 M 2460 1492 L 2460 1508"/>
+  <path d="M 2452 1820 L 2468 1820 M 2460 1812 L 2460 1828"/>
+  <path d="M 2452 2140 L 2468 2140 M 2460 2132 L 2460 2148"/>
+  <path d="M 2772 220 L 2788 220 M 2780 212 L 2780 228"/>
+  <path d="M 2772 540 L 2788 540 M 2780 532 L 2780 548"/>
+  <path d="M 2772 860 L 2788 860 M 2780 852 L 2780 868"/>
+  <path d="M 2772 1180 L 2788 1180 M 2780 1172 L 2780 1188"/>
+  <path d="M 2772 1500 L 2788 1500 M 2780 1492 L 2780 1508"/>
+  <path d="M 2772 1820 L 2788 1820 M 2780 1812 L 2780 1828"/>
+  <path d="M 2772 2140 L 2788 2140 M 2780 2132 L 2780 2148"/>
+  <path d="M 3092 220 L 3108 220 M 3100 212 L 3100 228"/>
+  <path d="M 3092 540 L 3108 540 M 3100 532 L 3100 548"/>
+  <path d="M 3092 860 L 3108 860 M 3100 852 L 3100 868"/>
+  <path d="M 3092 1180 L 3108 1180 M 3100 1172 L 3100 1188"/>
+  <path d="M 3092 1500 L 3108 1500 M 3100 1492 L 3100 1508"/>
+  <path d="M 3092 1820 L 3108 1820 M 3100 1812 L 3100 1828"/>
+  <path d="M 3092 2140 L 3108 2140 M 3100 2132 L 3100 2148"/>
+  <path d="M 3412 220 L 3428 220 M 3420 212 L 3420 228"/>
+  <path d="M 3412 540 L 3428 540 M 3420 532 L 3420 548"/>
+  <path d="M 3412 860 L 3428 860 M 3420 852 L 3420 868"/>
+  <path d="M 3412 1180 L 3428 1180 M 3420 1172 L 3420 1188"/>
+  <path d="M 3412 1500 L 3428 1500 M 3420 1492 L 3420 1508"/>
+  <path d="M 3412 1820 L 3428 1820 M 3420 1812 L 3420 1828"/>
+  <path d="M 3412 2140 L 3428 2140 M 3420 2132 L 3420 2148"/>
 </g>
-<g id="atlas-paths" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 10" opacity="0.26">
-  <path d="M 580 440 Q 1190.0 390.0, 1800 420 Q 2410.0 390.0, 3020 440 Q 1800.0 780.0, 580 1200 Q 1190.0 1160.0, 1800 1200 Q 2410.0 1160.0, 3020 1200 Q 2060.0 1530.0, 1100 1940 Q 1800.0 1900.0, 2500 1940"/>
+<g id="atlas-paths" fill="none" stroke="currentColor" opacity="0.28">
+  <path d="M 573 1886 Q 1967.8 1493.6 2956 434" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="1866.1" cy="1326.8" r="3.5" fill="currentColor" opacity="0.55"/>
+  <path d="M 2956 434 Q 2479.7 970.7 1794 1182" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="2427.4" cy="889.3" r="3.5" fill="currentColor" opacity="0.55"/>
+  <path d="M 1794 1182 Q 1305.0 657.9 615 464" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="1254.8" cy="740.5" r="3.5" fill="currentColor" opacity="0.55"/>
+  <path d="M 615 464 Q 2011.5 831.6 3014 1871" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="1913.0" cy="999.6" r="3.5" fill="currentColor" opacity="0.55"/>
+  <path d="M 3014 1871 Q 2618.0 995.5 1825 453" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="2518.8" cy="1078.8" r="3.5" fill="currentColor" opacity="0.55"/>
+  <path d="M 1825 453 Q 1314.2 1022.5 582 1244" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="1258.9" cy="935.5" r="3.5" fill="currentColor" opacity="0.55"/>
+  <path d="M 582 1244 Q 1780.3 1568.7 2973 1224" stroke-width="1.2" stroke-dasharray="6 11"/>
+  <circle cx="1778.9" cy="1401.4" r="3.5" fill="currentColor" opacity="0.55"/>
 </g>
+<g id="placed-station-1" transform="rotate(-10 573 1886)">
 <g stroke="currentColor" fill="none">
-  <text x="222.0" y="234.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">01 / BORGES · MAPA 1:1</text>
-  <rect x="253.2" y="252.8" width="653.6" height="374.4" stroke-width="1.0" opacity="0.35"/>
-  <text x="263.2" y="270.8" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.5">1:1 TOTALIDAD</text>
-  <rect x="344.7" y="305.2" width="470.6" height="269.6" stroke-width="1.4" opacity="0.55"/>
-  <text x="354.7" y="323.2" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.7000000000000001">1:100</text>
-  <rect x="432.9" y="355.8" width="294.1" height="168.5" stroke-width="2.0" opacity="0.8"/>
-  <text x="442.9" y="373.8" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">1:10.000</text>
-  <rect x="508.1" y="398.8" width="143.8" height="82.4" stroke-width="2.6" opacity="1.0"/>
-  <text x="518.1" y="416.8" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">MAPA ÚTIL</text>
-  <line x1="233.2" y1="440" x2="926.8" y2="440" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
-  <line x1="580" y1="232.8" x2="580" y2="647.2" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
-  <circle cx="580" cy="440" r="18" stroke-width="1.2" opacity="0.7"/>
-  <circle cx="580" cy="440" r="3" fill="currentColor"/>
+  <text x="573.0" y="1674.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">01 / BORGES · MAPA 1:1</text>
+  <rect x="246.2" y="1698.8" width="653.6" height="374.4" stroke-width="1.0" opacity="0.35"/>
+  <text x="256.2" y="1716.8" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.5">1:1 TOTALIDAD</text>
+  <rect x="337.7" y="1751.2" width="470.6" height="269.6" stroke-width="1.4" opacity="0.55"/>
+  <text x="347.7" y="1769.2" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.7000000000000001">1:100</text>
+  <rect x="425.9" y="1801.8" width="294.1" height="168.5" stroke-width="2.0" opacity="0.8"/>
+  <text x="435.9" y="1819.8" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">1:10.000</text>
+  <rect x="501.1" y="1844.8" width="143.8" height="82.4" stroke-width="2.6" opacity="1.0"/>
+  <text x="511.1" y="1862.8" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">MAPA ÚTIL</text>
+  <line x1="226.2" y1="1886" x2="919.8" y2="1886" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
+  <line x1="573" y1="1678.8" x2="573" y2="2093.2" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
+  <circle cx="573" cy="1886" r="18" stroke-width="1.2" opacity="0.7"/>
+  <circle cx="573" cy="1886" r="3" fill="currentColor"/>
 </g>
-<g stroke="currentColor" fill="none">
-  <rect x="1420.0" y="190.0" width="760" height="460" stroke-width="1" opacity="0.22"/>
-  <text x="1442.0" y="224.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">02 / EL ENCUADRE</text>
-  <rect x="1556.8" y="302.6" width="486.4" height="14" fill="currentColor"/>
-  <line x1="1800" y1="548.8" x2="1586.0" y2="316.6" stroke-width="1.8"/>
-  <line x1="1800" y1="548.8" x2="2014.0" y2="316.6" stroke-width="1.8"/>
-  <line x1="1800" y1="548.8" x2="1800" y2="316.6" stroke-width="1" stroke-dasharray="5 7" opacity="0.45"/>
-  <path d="M 1754.5 495.6 A 70 70 0 0 1 1845.5 495.6" stroke-width="0.9" opacity="0.35"/>
-  <path d="M 1715.5 450.0 A 130 130 0 0 1 1884.5 450.0" stroke-width="0.9" opacity="0.35"/>
-  <path d="M 1676.5 404.4 A 190 190 0 0 1 1923.5 404.4" stroke-width="0.9" opacity="0.35"/>
-  <circle cx="1800" cy="548.8" r="6" fill="currentColor"/>
-  <text x="1800" y="291.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="12" letter-spacing="2" opacity="0.85">ESCENA COMPLETA</text>
-  <text x="1814" y="429.2" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.8">RECORTE DE ATENCIÓN</text>
-  <text x="1800" y="576.8" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="2" opacity="0.65">OBSERVADOR</text>
 </g>
+<g id="placed-station-2" transform="rotate(11 2956 434)">
 <g stroke="currentColor" fill="none">
-  <text x="2662.0" y="234.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">03 / HOFFMAN · LA INTERFAZ</text>
-  <rect x="2719.3" y="294.0" width="601.3" height="292.0" stroke-width="1.0" opacity="0.3"/>
-  <text x="2729.3" y="312.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.44999999999999996">REALIDAD OCULTA</text>
-  <rect x="2830.5" y="342.7" width="379.1" height="194.7" stroke-width="2.2" opacity="0.9"/>
-  <text x="2840.5" y="360.7" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">ESCRITORIO PERCEPTIVO</text>
-  <line x1="2673.2" y1="440" x2="3366.8" y2="440" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
-  <line x1="3020" y1="232.8" x2="3020" y2="647.2" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.28"/>
-  <circle cx="3020" cy="440" r="18" stroke-width="1.2" opacity="0.7"/>
-  <circle cx="3020" cy="440" r="3" fill="currentColor"/>
+  <text x="2956.0" y="232.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">02 / EL ENCUADRE</text>
+  <rect x="2712.8" y="316.6" width="486.4" height="14" fill="currentColor"/>
+  <line x1="2956" y1="562.8" x2="2742.0" y2="330.6" stroke-width="1.8"/>
+  <line x1="2956" y1="562.8" x2="3170.0" y2="330.6" stroke-width="1.8"/>
+  <line x1="2956" y1="562.8" x2="2956" y2="330.6" stroke-width="1" stroke-dasharray="5 7" opacity="0.45"/>
+  <path d="M 2910.5 509.6 A 70 70 0 0 1 3001.5 509.6" stroke-width="0.9" opacity="0.35"/>
+  <path d="M 2871.5 464.0 A 130 130 0 0 1 3040.5 464.0" stroke-width="0.9" opacity="0.35"/>
+  <path d="M 2832.5 418.4 A 190 190 0 0 1 3079.5 418.4" stroke-width="0.9" opacity="0.35"/>
+  <circle cx="2956" cy="562.8" r="6" fill="currentColor"/>
+  <text x="2956" y="305.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="12" letter-spacing="2" opacity="0.85">ESCENA COMPLETA</text>
+  <text x="2970" y="443.2" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.8">RECORTE DE ATENCIÓN</text>
+  <text x="2956" y="590.8" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="2" opacity="0.65">OBSERVADOR</text>
 </g>
-<g stroke="currentColor" fill="none">
-  <rect x="200.0" y="970.0" width="760" height="460" stroke-width="1" opacity="0.22"/>
-  <text x="222.0" y="1004.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">04 / UEXKÜLL · UMWELT</text>
-  <text x="394.0" y="1102.0" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.65">GARRAPATA</text>
-  <line x1="410.0" y1="1098.0" x2="840.0" y2="1098.0" stroke-width="0.8" opacity="0.22"/>
-  <rect x="410.0" y="1090.0" width="60.2" height="16" fill="none" stroke-width="1.6"/>
-  <text x="854.0" y="1102.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">37°C</text>
-  <text x="394.0" y="1182.0" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.65">ABEJA</text>
-  <line x1="410.0" y1="1178.0" x2="840.0" y2="1178.0" stroke-width="0.8" opacity="0.22"/>
-  <rect x="410.0" y="1170.0" width="180.6" height="16" fill="none" stroke-width="1.6"/>
-  <text x="854.0" y="1182.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">UV</text>
-  <text x="394.0" y="1262.0" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">HUMANO</text>
-  <line x1="410.0" y1="1258.0" x2="840.0" y2="1258.0" stroke-width="0.8" opacity="0.22"/>
-  <rect x="410.0" y="1250.0" width="232.2" height="16" fill="currentColor" stroke-width="1.6"/>
-  <text x="854.0" y="1262.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">400-750 THz</text>
-  <text x="394.0" y="1342.0" text-anchor="end" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.65">MURCIÉLAGO</text>
-  <line x1="410.0" y1="1338.0" x2="840.0" y2="1338.0" stroke-width="0.8" opacity="0.22"/>
-  <rect x="410.0" y="1330.0" width="378.4" height="16" fill="none" stroke-width="1.6"/>
-  <text x="854.0" y="1342.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" opacity="0.7">100 kHz</text>
 </g>
+<g id="placed-station-3" transform="rotate(-7 1794 1182)">
 <g stroke="currentColor" fill="none">
-  <rect x="1410.0" y="990.0" width="780" height="420" stroke-width="1" opacity="0.22"/>
-  <text x="1432.0" y="1024.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">05 / DAWKINS · MUNDO MEDIO</text>
-  <line x1="1470.0" y1="1215" x2="2130.0" y2="1215" stroke-width="2.0"/>
-  <line x1="1470.0" y1="1203" x2="1470.0" y2="1227" stroke-width="1" opacity="0.4"/>
-  <line x1="1503.0" y1="1209" x2="1503.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1536.0" y1="1209" x2="1536.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1569.0" y1="1209" x2="1569.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1602.0" y1="1209" x2="1602.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1635.0" y1="1203" x2="1635.0" y2="1227" stroke-width="1" opacity="0.4"/>
-  <line x1="1668.0" y1="1209" x2="1668.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1701.0" y1="1209" x2="1701.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1734.0" y1="1209" x2="1734.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1767.0" y1="1209" x2="1767.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1800.0" y1="1203" x2="1800.0" y2="1227" stroke-width="1" opacity="0.4"/>
-  <line x1="1833.0" y1="1209" x2="1833.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1866.0" y1="1209" x2="1866.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1899.0" y1="1209" x2="1899.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1932.0" y1="1209" x2="1932.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="1965.0" y1="1203" x2="1965.0" y2="1227" stroke-width="1" opacity="0.4"/>
-  <line x1="1998.0" y1="1209" x2="1998.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="2031.0" y1="1209" x2="2031.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="2064.0" y1="1209" x2="2064.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="2097.0" y1="1209" x2="2097.0" y2="1221" stroke-width="1" opacity="0.4"/>
-  <line x1="2130.0" y1="1203" x2="2130.0" y2="1227" stroke-width="1" opacity="0.4"/>
-  <line x1="1522.8" y1="1215" x2="1522.8" y2="1150" stroke-width="1" opacity="0.6"/>
-  <text x="1522.8" y="1139" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">QUARK</text>
-  <line x1="1522.8" y1="1215" x2="1522.8" y2="1280" stroke-width="1" opacity="0.6"/>
-  <text x="1522.8" y="1299" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">10⁻¹⁸ m</text>
-  <circle cx="1522.8" cy="1215" r="4" fill="none" stroke-width="1.8"/>
-  <line x1="1786.8" y1="1215" x2="1786.8" y2="1150" stroke-width="1" opacity="0.6"/>
-  <text x="1786.8" y="1139" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">HUMANO</text>
-  <line x1="1786.8" y1="1215" x2="1786.8" y2="1280" stroke-width="1" opacity="0.6"/>
-  <text x="1786.8" y="1299" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">10⁰ m</text>
-  <circle cx="1786.8" cy="1215" r="6" fill="currentColor" stroke-width="1.8"/>
-  <line x1="2077.2" y1="1215" x2="2077.2" y2="1150" stroke-width="1" opacity="0.6"/>
-  <text x="2077.2" y="1139" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">GALAXIA</text>
-  <line x1="2077.2" y1="1215" x2="2077.2" y2="1280" stroke-width="1" opacity="0.6"/>
-  <text x="2077.2" y="1299" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">10²¹ m</text>
-  <circle cx="2077.2" cy="1215" r="4" fill="none" stroke-width="1.8"/>
+  <text x="1794.0" y="990.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">03 / HOFFMAN · LA INTERFAZ</text>
+  <line x1="1484" y1="1214" x2="1736" y2="1196" stroke-width="2.6"/>
+  <polygon points="1794,1092 1686,1284 1902,1284" stroke-width="2.2"/>
+  <line x1="1736" y1="1196" x2="1846" y2="1175.0" stroke-width="1.0" opacity="0.45"/>
+  <line x1="1846" y1="1175.0" x2="2059" y2="1092.0" stroke-width="1.2" opacity="0.6"/>
+  <text x="2072" y="1096.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.7">REALIDAD</text>
+  <line x1="1736" y1="1196" x2="1846" y2="1189.0" stroke-width="1.0" opacity="0.45"/>
+  <line x1="1846" y1="1189.0" x2="2059" y2="1165.3" stroke-width="1.2" opacity="0.6"/>
+  <text x="2072" y="1169.3" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.7">SEÑAL</text>
+  <line x1="1736" y1="1196" x2="1846" y2="1203.0" stroke-width="1.0" opacity="0.45"/>
+  <line x1="1846" y1="1203.0" x2="2059" y2="1238.7" stroke-width="2.2" opacity="0.95"/>
+  <text x="2072" y="1242.7" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.95">ÍCONO</text>
+  <line x1="1736" y1="1196" x2="1846" y2="1217.0" stroke-width="1.0" opacity="0.45"/>
+  <line x1="1846" y1="1217.0" x2="2059" y2="1312.0" stroke-width="1.2" opacity="0.6"/>
+  <text x="2072" y="1316.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.7">PERCEPCIÓN</text>
 </g>
-<g stroke="currentColor" fill="none">
-  <rect x="2640.0" y="970.0" width="760" height="460" stroke-width="1" opacity="0.22"/>
-  <text x="2662.0" y="1004.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">06 / WHEELER · IT FROM BIT</text>
-  <line x1="3020.0" y1="1062.0" x2="2860.4" y2="1135.6" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="2860.4" cy="1135.6" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="3020.0" y1="1062.0" x2="3179.6" y2="1135.6" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="3179.6" cy="1135.6" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="2860.4" y1="1135.6" x2="2780.6" y2="1209.2" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="2780.6" cy="1209.2" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="2860.4" y1="1135.6" x2="2940.2" y2="1209.2" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="2940.2" cy="1209.2" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="3179.6" y1="1135.6" x2="3099.8" y2="1209.2" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="3099.8" cy="1209.2" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="3179.6" y1="1135.6" x2="3259.4" y2="1209.2" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="3259.4" cy="1209.2" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="2780.6" y1="1209.2" x2="2740.7" y2="1282.8" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="2740.7" cy="1282.8" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="2780.6" y1="1209.2" x2="2820.5" y2="1282.8" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="2820.5" cy="1282.8" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="2940.2" y1="1209.2" x2="2900.3" y2="1282.8" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="2900.3" cy="1282.8" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="2940.2" y1="1209.2" x2="2980.1" y2="1282.8" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="2980.1" cy="1282.8" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="3099.8" y1="1209.2" x2="3059.9" y2="1282.8" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="3059.9" cy="1282.8" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="3099.8" y1="1209.2" x2="3139.7" y2="1282.8" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="3139.7" cy="1282.8" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="3259.4" y1="1209.2" x2="3219.5" y2="1282.8" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="3219.5" cy="1282.8" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="3259.4" y1="1209.2" x2="3299.3" y2="1282.8" stroke-width="1.5" opacity="0.8"/>
-  <circle cx="3299.3" cy="1282.8" r="3.5" fill="currentColor" opacity="0.6"/>
-  <line x1="2740.7" y1="1282.8" x2="2720.8" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="2720.8" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="2740.7" y1="1282.8" x2="2760.7" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="2760.7" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="2820.5" y1="1282.8" x2="2800.6" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="2800.6" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="2820.5" y1="1282.8" x2="2840.5" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="2840.5" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="2900.3" y1="1282.8" x2="2880.4" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="2880.4" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="2900.3" y1="1282.8" x2="2920.2" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="2920.2" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="2980.1" y1="1282.8" x2="2960.2" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="2960.2" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="2980.1" y1="1282.8" x2="3000.1" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="3000.1" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="3059.9" y1="1282.8" x2="3040.0" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="3040.0" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="3059.9" y1="1282.8" x2="3079.9" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="3079.9" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="3139.7" y1="1282.8" x2="3119.8" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="3119.8" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="3139.7" y1="1282.8" x2="3159.7" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="3159.7" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="3219.5" y1="1282.8" x2="3199.6" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="3199.6" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="3219.5" y1="1282.8" x2="3239.5" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="3239.5" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="3299.3" y1="1282.8" x2="3279.4" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="3279.4" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <line x1="3299.3" y1="1282.8" x2="3319.2" y2="1356.4" stroke-width="0.9" opacity="0.45"/>
-  <circle cx="3319.2" cy="1356.4" r="2.2" fill="currentColor" opacity="0.9"/>
-  <circle cx="3020" cy="1062.0" r="5" fill="currentColor"/>
 </g>
+<g id="placed-station-4" transform="rotate(12 615 464)">
 <g stroke="currentColor" fill="none">
-  <text x="1100" y="1679.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">07 / EL PRIMER ACTO DE EDICIÓN</text>
-  <line x1="1100" y1="1940" x2="1341.0" y2="1940.0" stroke-width="0.8" opacity="0.18"/>
-  <line x1="1100" y1="1940" x2="1270.4" y2="2110.4" stroke-width="0.8" opacity="0.18"/>
-  <line x1="1100" y1="1940" x2="1100.0" y2="2181.0" stroke-width="0.8" opacity="0.18"/>
-  <line x1="1100" y1="1940" x2="929.6" y2="2110.4" stroke-width="0.8" opacity="0.18"/>
-  <line x1="1100" y1="1940" x2="859.0" y2="1940.0" stroke-width="0.8" opacity="0.18"/>
-  <line x1="1100" y1="1940" x2="929.6" y2="1769.6" stroke-width="0.8" opacity="0.18"/>
-  <line x1="1100" y1="1940" x2="1100.0" y2="1699.0" stroke-width="0.8" opacity="0.18"/>
-  <line x1="1100" y1="1940" x2="1270.4" y2="1769.6" stroke-width="0.8" opacity="0.18"/>
-  <circle cx="1100" cy="1940" r="225.0" stroke-width="1.0" opacity="0.38"/>
-  <text x="1100" y="1709.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.65">DESCARTADO</text>
-  <circle cx="1100" cy="1940" r="139.5" stroke-width="2.4" opacity="0.95"/>
-  <text x="1100" y="1794.5" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.95">PERCIBIDO</text>
-  <circle cx="1100" cy="1940" r="56.2" stroke-width="2.4" opacity="0.95"/>
-  <text x="1100" y="1877.8" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.95">FOCO</text>
-  <circle cx="1100" cy="1940" r="4.5" fill="currentColor"/>
+  <text x="615.0" y="262.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">04 / UEXKÜLL · UMWELT</text>
+  <polygon points="615.0,431.9 660.2,457.9 660.2,510.1 615.0,536.1 569.8,510.1 569.8,457.9" stroke-width="0.9" opacity="0.25"/>
+  <polygon points="615.0,379.7 705.3,431.9 705.3,536.1 615.0,588.3 524.7,536.1 524.7,431.9" stroke-width="0.9" opacity="0.25"/>
+  <polygon points="615.0,326.0 751.8,405.0 751.8,563.0 615.0,642.0 478.2,563.0 478.2,405.0" stroke-width="0.9" opacity="0.25"/>
+  <line x1="615" y1="484" x2="615.0" y2="326.0" stroke-width="0.9" opacity="0.28"/>
+  <text x="615.0" y="306.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" letter-spacing="1.2" opacity="0.8">CALOR</text>
+  <line x1="615" y1="484" x2="751.8" y2="405.0" stroke-width="0.9" opacity="0.28"/>
+  <text x="772.6" y="397.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" letter-spacing="1.2" opacity="0.8">UV</text>
+  <line x1="615" y1="484" x2="751.8" y2="563.0" stroke-width="0.9" opacity="0.28"/>
+  <text x="772.6" y="579.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" letter-spacing="1.2" opacity="0.8">LUZ</text>
+  <line x1="615" y1="484" x2="615.0" y2="642.0" stroke-width="0.9" opacity="0.28"/>
+  <text x="615.0" y="670.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" letter-spacing="1.2" opacity="0.8">ECO</text>
+  <line x1="615" y1="484" x2="478.2" y2="563.0" stroke-width="0.9" opacity="0.28"/>
+  <text x="457.4" y="579.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" letter-spacing="1.2" opacity="0.8">MAGNET.</text>
+  <line x1="615" y1="484" x2="478.2" y2="405.0" stroke-width="0.9" opacity="0.28"/>
+  <text x="457.4" y="397.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" letter-spacing="1.2" opacity="0.8">OLFATO</text>
+  <polygon points="615.0,338.6 703.9,432.6 688.9,526.7 615.0,623.0 557.5,517.2 511.0,424.0" stroke-width="2.2" opacity="0.95"/>
+  <circle cx="615.0" cy="338.6" r="4" fill="currentColor"/>
+  <circle cx="703.9" cy="432.6" r="4" fill="currentColor"/>
+  <circle cx="688.9" cy="526.7" r="4" fill="currentColor"/>
+  <circle cx="615.0" cy="623.0" r="4" fill="currentColor"/>
+  <circle cx="557.5" cy="517.2" r="4" fill="currentColor"/>
+  <circle cx="511.0" cy="424.0" r="4" fill="currentColor"/>
 </g>
+</g>
+<g id="placed-station-5" transform="rotate(-12 3014 1871)">
 <g stroke="currentColor" fill="none">
-  <rect x="2120.0" y="1700.0" width="760" height="480" stroke-width="1" opacity="0.22"/>
-  <text x="2142.0" y="1734.0" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.65">08 / LO QUE NO VEMOS</text>
-  <line x1="2180.0" y1="2091.0" x2="2820.0" y2="2091.0" stroke-width="0.9" opacity="0.66"/>
-  <line x1="2180.0" y1="2063.4" x2="2820.0" y2="2063.4" stroke-width="0.9" opacity="0.63"/>
-  <line x1="2180.0" y1="2041.2" x2="2820.0" y2="2041.2" stroke-width="0.9" opacity="0.59"/>
-  <line x1="2180.0" y1="2023.3" x2="2820.0" y2="2023.3" stroke-width="0.9" opacity="0.55"/>
-  <line x1="2180.0" y1="2008.8" x2="2820.0" y2="2008.8" stroke-width="0.9" opacity="0.52"/>
-  <line x1="2180.0" y1="1997.1" x2="2820.0" y2="1997.1" stroke-width="0.9" opacity="0.48"/>
-  <line x1="2180.0" y1="1987.6" x2="2820.0" y2="1987.6" stroke-width="0.9" opacity="0.44"/>
-  <line x1="2180.0" y1="1979.9" x2="2820.0" y2="1979.9" stroke-width="0.9" opacity="0.41"/>
-  <line x1="2180.0" y1="1973.8" x2="2820.0" y2="1973.8" stroke-width="0.9" opacity="0.37"/>
-  <line x1="2180.0" y1="1968.8" x2="2820.0" y2="1968.8" stroke-width="0.9" opacity="0.33"/>
-  <line x1="2180.0" y1="1964.7" x2="2820.0" y2="1964.7" stroke-width="0.9" opacity="0.30"/>
-  <line x1="2180.0" y1="1961.5" x2="2820.0" y2="1961.5" stroke-width="0.9" opacity="0.26"/>
-  <line x1="2180.0" y1="1958.8" x2="2820.0" y2="1958.8" stroke-width="0.9" opacity="0.22"/>
-  <line x1="2180.0" y1="1956.7" x2="2820.0" y2="1956.7" stroke-width="0.9" opacity="0.19"/>
-  <line x1="2180.0" y1="1955.0" x2="2820.0" y2="1955.0" stroke-width="0.9" opacity="0.15"/>
-  <line x1="2180.0" y1="2125.0" x2="2308.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2233.3" y1="2125.0" x2="2340.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2286.7" y1="2125.0" x2="2372.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2340.0" y1="2125.0" x2="2404.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2393.3" y1="2125.0" x2="2436.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2446.7" y1="2125.0" x2="2468.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2500.0" y1="2125.0" x2="2500.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2553.3" y1="2125.0" x2="2532.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2606.7" y1="2125.0" x2="2564.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2660.0" y1="2125.0" x2="2596.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2713.3" y1="2125.0" x2="2628.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2766.7" y1="2125.0" x2="2660.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2820.0" y1="2125.0" x2="2692.0" y2="1955" stroke-width="0.8" opacity="0.25"/>
-  <line x1="2180.0" y1="1955" x2="2445" y2="1955" stroke-width="2.0"/>
-  <line x1="2555" y1="1955" x2="2820.0" y2="1955" stroke-width="2.0"/>
-  <text x="2500" y="1959" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="3" opacity="0.75">LÍMITE</text>
+  <text x="3014.0" y="1689.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">05 / DAWKINS · MUNDO MEDIO</text>
+  <line x1="2684.0" y1="1886" x2="3344.0" y2="1886" stroke-width="2.0"/>
+  <line x1="2684.0" y1="1874" x2="2684.0" y2="1898" stroke-width="1" opacity="0.4"/>
+  <line x1="2717.0" y1="1880" x2="2717.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="2750.0" y1="1880" x2="2750.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="2783.0" y1="1880" x2="2783.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="2816.0" y1="1880" x2="2816.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="2849.0" y1="1874" x2="2849.0" y2="1898" stroke-width="1" opacity="0.4"/>
+  <line x1="2882.0" y1="1880" x2="2882.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="2915.0" y1="1880" x2="2915.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="2948.0" y1="1880" x2="2948.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="2981.0" y1="1880" x2="2981.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="3014.0" y1="1874" x2="3014.0" y2="1898" stroke-width="1" opacity="0.4"/>
+  <line x1="3047.0" y1="1880" x2="3047.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="3080.0" y1="1880" x2="3080.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="3113.0" y1="1880" x2="3113.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="3146.0" y1="1880" x2="3146.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="3179.0" y1="1874" x2="3179.0" y2="1898" stroke-width="1" opacity="0.4"/>
+  <line x1="3212.0" y1="1880" x2="3212.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="3245.0" y1="1880" x2="3245.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="3278.0" y1="1880" x2="3278.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="3311.0" y1="1880" x2="3311.0" y2="1892" stroke-width="1" opacity="0.4"/>
+  <line x1="3344.0" y1="1874" x2="3344.0" y2="1898" stroke-width="1" opacity="0.4"/>
+  <line x1="2736.8" y1="1886" x2="2736.8" y2="1821" stroke-width="1" opacity="0.6"/>
+  <text x="2736.8" y="1810" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">QUARK</text>
+  <line x1="2736.8" y1="1886" x2="2736.8" y2="1951" stroke-width="1" opacity="0.6"/>
+  <text x="2736.8" y="1970" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">10⁻¹⁸ m</text>
+  <circle cx="2736.8" cy="1886" r="4" fill="none" stroke-width="1.8"/>
+  <line x1="3000.8" y1="1886" x2="3000.8" y2="1821" stroke-width="1" opacity="0.6"/>
+  <text x="3000.8" y="1810" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">HUMANO</text>
+  <line x1="3000.8" y1="1886" x2="3000.8" y2="1951" stroke-width="1" opacity="0.6"/>
+  <text x="3000.8" y="1970" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.95">10⁰ m</text>
+  <circle cx="3000.8" cy="1886" r="6" fill="currentColor" stroke-width="1.8"/>
+  <line x1="3291.2" y1="1886" x2="3291.2" y2="1821" stroke-width="1" opacity="0.6"/>
+  <text x="3291.2" y="1810" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">GALAXIA</text>
+  <line x1="3291.2" y1="1886" x2="3291.2" y2="1951" stroke-width="1" opacity="0.6"/>
+  <text x="3291.2" y="1970" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1" opacity="0.7">10²¹ m</text>
+  <circle cx="3291.2" cy="1886" r="4" fill="none" stroke-width="1.8"/>
+</g>
+</g>
+<g id="placed-station-6" transform="rotate(8 1825 453)">
+<g stroke="currentColor" fill="none">
+  <text x="1825.0" y="251.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">06 / WHEELER · IT FROM BIT</text>
+  <line x1="1825.0" y1="315.0" x2="1665.4" y2="388.6" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="1665.4" cy="388.6" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1825.0" y1="315.0" x2="1984.6" y2="388.6" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="1984.6" cy="388.6" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1665.4" y1="388.6" x2="1585.6" y2="462.2" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="1585.6" cy="462.2" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1665.4" y1="388.6" x2="1745.2" y2="462.2" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="1745.2" cy="462.2" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1984.6" y1="388.6" x2="1904.8" y2="462.2" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="1904.8" cy="462.2" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1984.6" y1="388.6" x2="2064.4" y2="462.2" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="2064.4" cy="462.2" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1585.6" y1="462.2" x2="1545.7" y2="535.8" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="1545.7" cy="535.8" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1585.6" y1="462.2" x2="1625.5" y2="535.8" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="1625.5" cy="535.8" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1745.2" y1="462.2" x2="1705.3" y2="535.8" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="1705.3" cy="535.8" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1745.2" y1="462.2" x2="1785.1" y2="535.8" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="1785.1" cy="535.8" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1904.8" y1="462.2" x2="1864.9" y2="535.8" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="1864.9" cy="535.8" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1904.8" y1="462.2" x2="1944.7" y2="535.8" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="1944.7" cy="535.8" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="2064.4" y1="462.2" x2="2024.5" y2="535.8" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="2024.5" cy="535.8" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="2064.4" y1="462.2" x2="2104.3" y2="535.8" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="2104.3" cy="535.8" r="3.5" fill="currentColor" opacity="0.6"/>
+  <line x1="1545.7" y1="535.8" x2="1525.8" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1525.8" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="1545.7" y1="535.8" x2="1565.6" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1565.6" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="1625.5" y1="535.8" x2="1605.5" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1605.5" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="1625.5" y1="535.8" x2="1645.5" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1645.5" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="1705.3" y1="535.8" x2="1685.3" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1685.3" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="1705.3" y1="535.8" x2="1725.2" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1725.2" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="1785.1" y1="535.8" x2="1765.1" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1765.1" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="1785.1" y1="535.8" x2="1805.0" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1805.0" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="1864.9" y1="535.8" x2="1844.9" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1844.9" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="1864.9" y1="535.8" x2="1884.8" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1884.8" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="1944.7" y1="535.8" x2="1924.8" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1924.8" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="1944.7" y1="535.8" x2="1964.6" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="1964.6" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="2024.5" y1="535.8" x2="2004.5" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="2004.5" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="2024.5" y1="535.8" x2="2044.4" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="2044.4" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="2104.3" y1="535.8" x2="2084.3" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="2084.3" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <line x1="2104.3" y1="535.8" x2="2124.2" y2="609.4" stroke-width="0.9" opacity="0.45"/>
+  <circle cx="2124.2" cy="609.4" r="2.2" fill="currentColor" opacity="0.9"/>
+  <circle cx="1825" cy="315.0" r="5" fill="currentColor"/>
+</g>
+</g>
+<g id="placed-station-7" transform="rotate(-9 582 1244)">
+<g stroke="currentColor" fill="none">
+  <text x="582.0" y="1042.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">07 / EL PRIMER ACTO DE EDICIÓN</text>
+  <line x1="282" y1="1202" x2="882" y2="1202" stroke-width="1.6" stroke-dasharray="8 6" opacity="0.65"/>
+  <polygon points="514,1202 570,1110 606,1140 644,1202" stroke-width="2.4"/>
+  <polygon points="514,1202 417,1274 464,1377 564,1422 692,1390 754,1297 644,1202" stroke-width="1.5" opacity="0.75"/>
+  <polyline points="570,1110 560,1202 564,1422" stroke-width="1.0" opacity="0.4"/>
+  <polyline points="417,1274 560,1298 754,1297" stroke-width="0.9" opacity="0.35"/>
+  <text x="777" y="1158" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.9">LO QUE ENTRA</text>
+  <text x="777" y="1320" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="1.5" opacity="0.7">LO DESCARTADO</text>
+</g>
+</g>
+<g id="placed-station-8" transform="rotate(6 2973 1224)">
+<g stroke="currentColor" fill="none">
+  <text x="2973.0" y="1012.0" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="13" letter-spacing="3" opacity="0.68">08 / LO QUE NO VEMOS</text>
+  <line x1="2653.0" y1="1375.0" x2="3293.0" y2="1375.0" stroke-width="0.9" opacity="0.66"/>
+  <line x1="2653.0" y1="1347.4" x2="3293.0" y2="1347.4" stroke-width="0.9" opacity="0.63"/>
+  <line x1="2653.0" y1="1325.2" x2="3293.0" y2="1325.2" stroke-width="0.9" opacity="0.59"/>
+  <line x1="2653.0" y1="1307.3" x2="3293.0" y2="1307.3" stroke-width="0.9" opacity="0.55"/>
+  <line x1="2653.0" y1="1292.8" x2="3293.0" y2="1292.8" stroke-width="0.9" opacity="0.52"/>
+  <line x1="2653.0" y1="1281.1" x2="3293.0" y2="1281.1" stroke-width="0.9" opacity="0.48"/>
+  <line x1="2653.0" y1="1271.6" x2="3293.0" y2="1271.6" stroke-width="0.9" opacity="0.44"/>
+  <line x1="2653.0" y1="1263.9" x2="3293.0" y2="1263.9" stroke-width="0.9" opacity="0.41"/>
+  <line x1="2653.0" y1="1257.8" x2="3293.0" y2="1257.8" stroke-width="0.9" opacity="0.37"/>
+  <line x1="2653.0" y1="1252.8" x2="3293.0" y2="1252.8" stroke-width="0.9" opacity="0.33"/>
+  <line x1="2653.0" y1="1248.7" x2="3293.0" y2="1248.7" stroke-width="0.9" opacity="0.30"/>
+  <line x1="2653.0" y1="1245.5" x2="3293.0" y2="1245.5" stroke-width="0.9" opacity="0.26"/>
+  <line x1="2653.0" y1="1242.8" x2="3293.0" y2="1242.8" stroke-width="0.9" opacity="0.22"/>
+  <line x1="2653.0" y1="1240.7" x2="3293.0" y2="1240.7" stroke-width="0.9" opacity="0.19"/>
+  <line x1="2653.0" y1="1239.0" x2="3293.0" y2="1239.0" stroke-width="0.9" opacity="0.15"/>
+  <line x1="2653.0" y1="1409.0" x2="2781.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="2706.3" y1="1409.0" x2="2813.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="2759.7" y1="1409.0" x2="2845.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="2813.0" y1="1409.0" x2="2877.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="2866.3" y1="1409.0" x2="2909.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="2919.7" y1="1409.0" x2="2941.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="2973.0" y1="1409.0" x2="2973.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="3026.3" y1="1409.0" x2="3005.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="3079.7" y1="1409.0" x2="3037.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="3133.0" y1="1409.0" x2="3069.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="3186.3" y1="1409.0" x2="3101.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="3239.7" y1="1409.0" x2="3133.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="3293.0" y1="1409.0" x2="3165.0" y2="1239" stroke-width="0.8" opacity="0.25"/>
+  <line x1="2653.0" y1="1239" x2="2918" y2="1239" stroke-width="2.0"/>
+  <line x1="3028" y1="1239" x2="3293.0" y2="1239" stroke-width="2.0"/>
+  <text x="2973" y="1243" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, Menlo, monospace" font-size="11" letter-spacing="3" opacity="0.75">LÍMITE</text>
+</g>
 </g>
 </svg>

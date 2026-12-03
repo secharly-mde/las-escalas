@@ -106,10 +106,22 @@ body {
     bottom: 1.5rem;
     left: 1.5rem;
     color: var(--muted-color);
-    max-width: 340px;
+    max-width: 380px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+body.has-atlas:not(.atlas-hero-view) .ui-bottom-left {
+    pointer-events: auto;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+body.has-atlas:not(.atlas-hero-view) .ui-bottom-left:hover {
+    border-color: var(--border-strong);
+    background: var(--text-color);
+    color: var(--bg-color);
 }
 
 .ui-bottom-right {
