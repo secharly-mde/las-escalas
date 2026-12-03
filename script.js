@@ -225,8 +225,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const minX = -600, maxX = 4200;
         const minY = -600, maxY = 3000;
 
+        // Only carve flat alpine basins for sections that actually have titled diagrams (Prologue stays unbroken virgin terrain!)
         terrainPads = steps
-            .filter(s => !s.classList.contains('hero'))
+            .filter(s => !s.classList.contains('hero') && s.querySelector('h2'))
             .map(s => ({
                 x: parseFloat(s.getAttribute('data-cam-x')) || 1800,
                 y: parseFloat(s.getAttribute('data-cam-y')) || 1200
@@ -550,18 +551,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Add subtle minimal hint under frameless chapter hero title + click bottom-left HUD to return to map
+    // Click bottom-left HUD to fly back to overview map when chapter has interactive hotspots
     if (hasAtlas) {
         const heroSection = document.querySelector('.step.hero#portada');
-        if (heroSection && heroSection.querySelector(':scope > h1') && !heroSection.querySelector('.hero-atlas-hint')) {
-            const hint = document.createElement('div');
-            hint.className = 'hero-atlas-hint';
-            hint.textContent = 'ELEGÍ UN DIAGRAMA EN EL MAPA O DESPLAZÁ ↓';
-            heroSection.appendChild(hint);
-        }
         if (scrollIndicator && heroSection) {
             scrollIndicator.addEventListener('click', () => {
-                if (isReadingMode || body.classList.contains('atlas-hero-view')) return;
+                if (isReadingMode || body.classList.contains('atlas-hero-view') || atlasHotspots.length === 0) return;
                 heroSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
             });
         }
@@ -604,19 +599,16 @@ document.addEventListener("DOMContentLoaded", () => {
             } catch (e) {}
 
             const h2 = step.querySelector('h2 span') || step.querySelector('h2');
-            const label = h2 ? h2.textContent.trim() : `SECCIÓN ${n}`;
+            const label = h2 ? h2.textContent.trim() : '';
 
             g.addEventListener('mouseenter', () => {
-                if (isReadingMode) return;
-                const isCurrent = (currentStep === step);
-                atlasTooltip.textContent = isCurrent
-                    ? `${label} · AMPLIAR TEXTO ↗`
-                    : `${label} · IR A LA SECCIÓN →`;
+                if (isReadingMode || !label) return;
+                atlasTooltip.textContent = label;
                 atlasTooltip.classList.add('is-visible');
             });
 
             g.addEventListener('mousemove', (e) => {
-                if (isReadingMode) return;
+                if (isReadingMode || !label) return;
                 const tx = Math.min(window.innerWidth - 280, e.clientX + 16);
                 const ty = Math.max(16, e.clientY - 36);
                 atlasTooltip.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
@@ -642,6 +634,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             atlasHotspots.push({ el: g, step });
         });
+
+        // Show subtle map exploration hint ONLY on chapters that actually have clickable diagrams
+        if (atlasHotspots.length > 0) {
+            const heroSection = document.querySelector('.step.hero#portada');
+            if (heroSection && heroSection.querySelector(':scope > h1') && !heroSection.querySelector('.hero-atlas-hint')) {
+                const hint = document.createElement('div');
+                hint.className = 'hero-atlas-hint';
+                hint.textContent = 'ELEGÍ UN DIAGRAMA EN EL MAPA O DESPLAZÁ ↓';
+                heroSection.appendChild(hint);
+            }
+        }
 
         updateActiveHotspot();
     }
@@ -765,10 +768,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 scrollIndicator.title = hasAtlas ? 'Volver al mapa general del capítulo' : '';
             } else {
                 const idx = steps.indexOf(target);
-                scrollIndicator.textContent = hasAtlas
-                    ? `↑ MAPA · ${String(idx).padStart(2, '0')}/${String(steps.length - 1).padStart(2, '0')}`
-                    : `${String(idx).padStart(2, '0')} / ${String(steps.length - 1).padStart(2, '0')}`;
-                scrollIndicator.title = hasAtlas ? 'Volver al mapa general del capítulo' : '';
+                const total = steps.length - 1;
+                scrollIndicator.textContent = (hasAtlas && atlasHotspots.length > 0)
+                    ? `↑ MAPA · ${String(idx).padStart(2, '0')}/${String(total).padStart(2, '0')}`
+                    : `${String(idx).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+                scrollIndicator.title = (hasAtlas && atlasHotspots.length > 0) ? 'Volver al mapa general del capítulo' : '';
             }
         }
     }
