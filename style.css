@@ -836,6 +836,10 @@ body.has-atlas .scale-object {
     display: none;
 }
 
+body.has-atlas .bg-layer.grid {
+    opacity: 0.14;
+}
+
 body.has-atlas .text-block {
     background: rgba(250, 249, 246, 0.90);
     backdrop-filter: blur(8px);

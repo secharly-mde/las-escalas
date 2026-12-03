@@ -222,14 +222,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     22 * Math.sin(x * 0.011 - y * 0.0085 + 1.1);
                 h = Math.max(0, h + ridge);
 
-                // Strictly carve flat valley pads around every diagram so zero ridges mix with stations
+                // Sculpt natural amphitheater valleys around every geoglyph (flat inner basin blending smoothly into surrounding ridges)
                 for (let k = 0; k < pads.length; k++) {
                     const dist = Math.hypot(x - pads[k].x, y - pads[k].y);
-                    if (dist < 250) {
+                    if (dist < 210) {
                         h = 0;
                         break;
                     } else if (dist < 420) {
-                        const t = (dist - 250) / 170;
+                        const t = (dist - 210) / 210;
                         h *= t * t * (3 - 2 * t);
                     }
                 }
@@ -237,6 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        // Keep ALL terrain quads (valleys AND mountains) so the wireframe mesh flows unbroken across the entire world
         const quads = [];
         for (let r = 0; r < rows - 1; r++) {
             for (let c = 0; c < cols - 1; c++) {
@@ -245,9 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const i2 = i0 + cols + 1;
                 const i3 = i0 + cols;
                 const maxH = Math.max(verts[i0].z, verts[i1].z, verts[i2].z, verts[i3].z);
-                if (maxH > 14) {
-                    quads.push({ i0, i1, i2, i3, maxH, depth: 0 });
-                }
+                quads.push({ i0, i1, i2, i3, maxH, depth: 0 });
             }
         }
         terrainMesh = { verts, quads };
@@ -269,9 +268,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const h = window.innerHeight;
         terrainCtx.clearRect(0, 0, w, h);
 
-        // Fade mountains out cleanly when landed zenithally so diagrams stay 100% crisp & uncluttered
-        const visAlpha = clamp((pitchDeg - 1.5) / 26, 0, 1);
-        if (visAlpha <= 0.005) return;
+        // Keep whisper-soft valley mesh visible even at zenith (0.28) so diagrams feel etched into the terrain, rising to 1.0 in flight
+        const flightAlpha = clamp((pitchDeg - 1.0) / 24, 0, 1);
+        const meshVis = 0.28 + 0.72 * flightAlpha;
 
         const P = 680;
         const radPitch = pitchDeg * Math.PI / 180;
@@ -280,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const cosB = Math.cos(radBank), sinB = Math.sin(radBank);
         const cx = camState.x, cy = camState.y;
         const sx0 = camState.screenX, sy0 = camState.screenY;
-        const reliefScale = visAlpha;
+        const reliefScale = flightAlpha;
 
         const verts = terrainMesh.verts;
         for (let i = 0; i < verts.length; i++) {
@@ -307,14 +306,13 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        // Painter's algorithm: sort mountain quads back-to-front so foreground peaks hide distant ones!
+        // Painter's algorithm: sort quads back-to-front so foreground peaks hide distant ones
         const quads = terrainMesh.quads;
         const drawList = [];
         for (let i = 0; i < quads.length; i++) {
             const q = quads[i];
             const v0 = verts[q.i0], v1 = verts[q.i1], v2 = verts[q.i2], v3 = verts[q.i3];
             if (!v0.vis || !v1.vis || !v2.vis || !v3.vis) continue;
-            // Frustum cull offscreen quads
             const minSx = Math.min(v0.sx, v1.sx, v2.sx, v3.sx);
             const maxSx = Math.max(v0.sx, v1.sx, v2.sx, v3.sx);
             const minSy = Math.min(v0.sy, v1.sy, v2.sy, v3.sy);
@@ -329,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const fillCol = isDark ? '#0D0E10' : '#F5F4F0';
         const rgb = isDark ? '238, 235, 228' : '18, 18, 20';
 
-        terrainCtx.lineWidth = 0.85;
+        terrainCtx.lineWidth = 0.8;
         terrainCtx.lineJoin = 'round';
         terrainCtx.fillStyle = fillCol;
 
@@ -337,10 +335,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const q = drawList[i];
             const v0 = verts[q.i0], v1 = verts[q.i1], v2 = verts[q.i2], v3 = verts[q.i3];
 
-            // Height & atmospheric distance fade
-            const hNorm = clamp(q.maxH / 340, 0.12, 1);
+            const isMountain = q.maxH > 12;
+            const hNorm = clamp(q.maxH / 340, 0, 1);
             const distFade = clamp(1 - Math.max(0, -q.depth - 200) / 1700, 0.08, 1);
-            const lineAlpha = (0.09 + 0.30 * hNorm) * distFade * visAlpha;
+            const baseAlpha = isMountain ? (0.08 + 0.30 * hNorm) : 0.065;
+            const lineAlpha = baseAlpha * distFade * meshVis;
 
             terrainCtx.beginPath();
             terrainCtx.moveTo(v0.sx, v0.sy);
@@ -349,7 +348,9 @@ document.addEventListener("DOMContentLoaded", () => {
             terrainCtx.lineTo(v3.sx, v3.sy);
             terrainCtx.closePath();
 
-            terrainCtx.fill();
+            if (isMountain && flightAlpha > 0.02) {
+                terrainCtx.fill();
+            }
             terrainCtx.strokeStyle = `rgba(${rgb}, ${lineAlpha.toFixed(3)})`;
             terrainCtx.stroke();
         }
