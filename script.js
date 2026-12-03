@@ -22,9 +22,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let terrainCanvas = null;
     let terrainCtx = null;
     let terrainMesh = null;
-    let drapedSegs = [];
     let themeAnimUntil = 0;
     let lastInvertState = null;
+    let atlasHotspots = [];
+    let atlasTooltip = null;
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const camState = {
@@ -552,12 +553,107 @@ document.addEventListener("DOMContentLoaded", () => {
                 .then(r => r.text())
                 .then(svgText => {
                     atlasCanvas.innerHTML = svgText;
-                    if (terrainMesh) {
-                        buildDrapedGeoglyphs();
-                    }
+                    wireAtlasHotspots();
                     wakeFlight(true);
                 })
                 .catch(err => console.error('Atlas SVG load error:', err));
+        }
+    }
+
+    // Add subtle minimal hint under frameless chapter hero title
+    if (hasAtlas) {
+        const heroSection = document.querySelector('.step.hero#portada');
+        if (heroSection && heroSection.querySelector(':scope > h1') && !heroSection.querySelector('.hero-atlas-hint')) {
+            const hint = document.createElement('div');
+            hint.className = 'hero-atlas-hint';
+            hint.textContent = 'ELEGÍ UN DIAGRAMA EN EL MAPA O DESPLAZÁ ↓';
+            heroSection.appendChild(hint);
+        }
+    }
+
+    function wireAtlasHotspots() {
+        atlasHotspots = [];
+        const svg = atlasCanvas && atlasCanvas.querySelector('svg');
+        if (!svg) return;
+
+        if (!atlasTooltip) {
+            atlasTooltip = document.createElement('div');
+            atlasTooltip.className = 'atlas-tooltip';
+            document.body.appendChild(atlasTooltip);
+        }
+
+        const contentSteps = steps.filter(s => !s.classList.contains('hero'));
+        const svgNS = 'http://www.w3.org/2000/svg';
+
+        contentSteps.forEach((step, idx) => {
+            const n = idx + 1;
+            const g = svg.querySelector(`#placed-station-${n}`) || svg.querySelector(`#station-${n}`);
+            if (!g) return;
+
+            g.classList.add('atlas-hotspot');
+
+            // Inject generous invisible hit area around each station's bounding box so clicking is effortless
+            try {
+                const bb = g.getBBox();
+                if (bb && bb.width > 0 && bb.height > 0) {
+                    const hit = document.createElementNS(svgNS, 'rect');
+                    hit.setAttribute('x', (bb.x - 40).toFixed(1));
+                    hit.setAttribute('y', (bb.y - 40).toFixed(1));
+                    hit.setAttribute('width', (bb.width + 80).toFixed(1));
+                    hit.setAttribute('height', (bb.height + 80).toFixed(1));
+                    hit.setAttribute('fill', 'transparent');
+                    hit.setAttribute('stroke', 'none');
+                    g.insertBefore(hit, g.firstChild);
+                }
+            } catch (e) {}
+
+            const h2 = step.querySelector('h2 span') || step.querySelector('h2');
+            const label = h2 ? h2.textContent.trim() : `SECCIÓN ${n}`;
+
+            g.addEventListener('mouseenter', () => {
+                if (isReadingMode) return;
+                const isCurrent = (currentStep === step);
+                atlasTooltip.textContent = isCurrent
+                    ? `${label} · AMPLIAR TEXTO ↗`
+                    : `${label} · IR A LA SECCIÓN →`;
+                atlasTooltip.classList.add('is-visible');
+            });
+
+            g.addEventListener('mousemove', (e) => {
+                if (isReadingMode) return;
+                const tx = Math.min(window.innerWidth - 280, e.clientX + 16);
+                const ty = Math.max(16, e.clientY - 36);
+                atlasTooltip.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+            });
+
+            g.addEventListener('mouseleave', () => {
+                atlasTooltip.classList.remove('is-visible');
+            });
+
+            g.addEventListener('click', (e) => {
+                if (isReadingMode) return;
+                e.stopPropagation();
+                atlasTooltip.classList.remove('is-visible');
+                if (currentStep === step) {
+                    const tb = step.querySelector('.text-block');
+                    if (tb && step.querySelector('.expand-btn')) {
+                        openReadingMode(tb);
+                        return;
+                    }
+                }
+                step.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            atlasHotspots.push({ el: g, step });
+        });
+
+        updateActiveHotspot();
+    }
+
+    function updateActiveHotspot() {
+        for (let i = 0; i < atlasHotspots.length; i++) {
+            const h = atlasHotspots[i];
+            h.el.classList.toggle('is-current-station', h.step === currentStep);
         }
     }
 
@@ -643,6 +739,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (hasAtlas) {
             updateAtlasCamera(target);
+            updateActiveHotspot();
         } else {
             if (bgPlate) {
                 bgPlate.style.transform = `scale(${plateScale.toFixed(3)})`;
