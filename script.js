@@ -191,21 +191,22 @@ document.addEventListener("DOMContentLoaded", () => {
             20 * Math.sin(x * 0.011 - y * 0.0085 + 1.1);
         h = Math.max(0, h + ridge);
 
-        // Gentle alpine basins around stations (keeps subtle rolling relief instead of harsh flat cutouts)
+        // Clean flat alpine valleys around every diagram (precision geometry stays crisp, surrounded by graceful ridges)
         for (let k = 0; k < terrainPads.length; k++) {
             const dist = Math.hypot(x - terrainPads[k].x, y - terrainPads[k].y);
-            if (dist < 400) {
-                const t = dist / 400;
-                const smooth = t * t * (3 - 2 * t);
-                h *= (0.16 + 0.84 * smooth);
+            if (dist < 260) {
+                return 0;
+            } else if (dist < 460) {
+                const t = (dist - 260) / 200;
+                h *= t * t * (3 - 2 * t);
             }
         }
         return h;
     }
 
     function initMountainTerrain() {
-        const cols = 54;
-        const rows = 36;
+        const cols = 68;
+        const rows = 46;
         const minX = -600, maxX = 4200;
         const minY = -600, maxY = 3000;
 
@@ -216,21 +217,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 y: parseFloat(s.getAttribute('data-cam-y')) || 1200
             }));
 
+        // Refined architectural mountain relief (elegant CAD wireframe ridges framing the valleys, never overwhelming diagrams)
         terrainPeaks = [
-            { x: 1380, y:  780, amp: 420, rx: 430, ry: 230, ang: -0.48 },
-            { x: 2260, y:  700, amp: 390, rx: 400, ry: 220, ang:  0.38 },
-            { x: 1240, y: 1460, amp: 370, rx: 370, ry: 240, ang:  0.58 },
-            { x: 2360, y: 1460, amp: 410, rx: 420, ry: 220, ang: -0.42 },
-            { x:  220, y: 1180, amp: 380, rx: 310, ry: 420, ang:  0.22 },
-            { x: 3420, y:  860, amp: 370, rx: 320, ry: 380, ang: -0.32 },
-            { x: 1840, y:  180, amp: 350, rx: 520, ry: 210, ang:  0.10 },
-            { x: 2100, y: 2300, amp: 340, rx: 480, ry: 220, ang: -0.20 },
-            { x:  380, y:  160, amp: 320, rx: 340, ry: 260, ang:  0.40 },
-            { x: 3320, y: 2240, amp: 340, rx: 340, ry: 260, ang: -0.50 },
-            { x:  960, y: 2360, amp: 310, rx: 380, ry: 230, ang:  0.28 },
-            { x: -180, y:  600, amp: 360, rx: 360, ry: 420, ang:  0.15 },
-            { x: 3820, y: 1620, amp: 360, rx: 360, ry: 420, ang: -0.25 },
-            { x: 1800, y: -260, amp: 380, rx: 640, ry: 260, ang:  0.05 },
+            { x: 1380, y:  780, amp: 220, rx: 430, ry: 230, ang: -0.48 },
+            { x: 2260, y:  700, amp: 205, rx: 400, ry: 220, ang:  0.38 },
+            { x: 1240, y: 1460, amp: 195, rx: 370, ry: 240, ang:  0.58 },
+            { x: 2360, y: 1460, amp: 215, rx: 420, ry: 220, ang: -0.42 },
+            { x:  220, y: 1180, amp: 210, rx: 310, ry: 420, ang:  0.22 },
+            { x: 3420, y:  860, amp: 200, rx: 320, ry: 380, ang: -0.32 },
+            { x: 1840, y:  160, amp: 190, rx: 520, ry: 210, ang:  0.10 },
+            { x: 2100, y: 2320, amp: 185, rx: 480, ry: 220, ang: -0.20 },
+            { x:  380, y:  160, amp: 175, rx: 340, ry: 260, ang:  0.40 },
+            { x: 3320, y: 2240, amp: 185, rx: 340, ry: 260, ang: -0.50 },
+            { x:  960, y: 2360, amp: 170, rx: 380, ry: 230, ang:  0.28 },
+            { x: -180, y:  600, amp: 200, rx: 360, ry: 420, ang:  0.15 },
+            { x: 3820, y: 1620, amp: 200, rx: 360, ry: 420, ang: -0.25 },
+            { x: 1800, y: -260, amp: 215, rx: 640, ry: 260, ang:  0.05 },
         ];
 
         const verts = [];
@@ -332,11 +334,10 @@ document.addEventListener("DOMContentLoaded", () => {
         terrainCtx.clearRect(0, 0, w, h);
 
         const flightAlpha = clamp((pitchDeg - 0.8) / 22, 0, 1);
-        const meshVis = 0.24 + 0.76 * flightAlpha;
+        const meshVis = 0.20 + 0.80 * flightAlpha;
 
-        // Crossfade flat SVG out during 3D flight so 3D terrain-draped geoglyphs take over with real mountain occlusion
-        const svgOp = clamp(1 - (pitchDeg - 2.5) / 10, 0, 1);
-        atlasCanvas.style.opacity = svgOp.toFixed(3);
+        // Always keep the precision vector SVG sharp and visible (no jagged canvas re-drawing of diagrams)
+        atlasCanvas.style.opacity = '1';
 
         const P = 680;
         const radPitch = pitchDeg * Math.PI / 180;
@@ -377,7 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        // Combined painter's list: terrain quads + 3D terrain-draped geoglyph segments!
+        // Back-to-front painter's algorithm for crisp architectural CAD wireframe relief
         const quads = terrainMesh.quads;
         const drawList = [];
         for (let i = 0; i < quads.length; i++) {
@@ -393,74 +394,32 @@ document.addEventListener("DOMContentLoaded", () => {
             drawList.push(q);
         }
 
-        // Project 3D draped geoglyph segments when flying (crossfades cleanly with the Retina SVG)
-        const drapeVis = 1 - svgOp;
-        if (drapeVis > 0.01 && drapedSegs.length > 0) {
-            for (let i = 0; i < drapedSegs.length; i++) {
-                const s = drapedSegs[i];
-                const a = s.p0, b = s.p1;
-
-                const ax1 = (a.x - cx) * finalScale, ay1 = (a.y - cy) * finalScale, az1 = a.z * reliefScale * finalScale;
-                const ax2 = ax1 * cosB - ay1 * sinB, ay2 = ax1 * sinB + ay1 * cosB;
-                const ay3 = ay2 * cosP - az1 * sinP, az4 = ay2 * sinP + az1 * cosP - zLift;
-                if (az4 >= P - 60) continue;
-
-                const bx1 = (b.x - cx) * finalScale, by1 = (b.y - cy) * finalScale, bz1 = b.z * reliefScale * finalScale;
-                const bx2 = bx1 * cosB - by1 * sinB, by2 = bx1 * sinB + by1 * cosB;
-                const by3 = by2 * cosP - bz1 * sinP, bz4 = by2 * sinP + bz1 * cosP - zLift;
-                if (bz4 >= P - 60) continue;
-
-                const ka = P / (P - az4), kb = P / (P - bz4);
-                const asx = sx0 + ax2 * ka, asy = sy0 + ay3 * ka;
-                const bsx = sx0 + bx2 * kb, bsy = sy0 + by3 * kb;
-
-                if (Math.max(asx, bsx) < -40 || Math.min(asx, bsx) > w + 40 || Math.max(asy, bsy) < -40 || Math.min(asy, bsy) > h + 40) continue;
-
-                s.sx0 = asx; s.sy0 = asy;
-                s.sx1 = bsx; s.sy1 = bsy;
-                s.depth = (az4 + bz4) * 0.5 + 14; // Bias slightly above local terrain quad, still occluded by taller foreground ridges!
-                drawList.push(s);
-            }
-        }
-
         drawList.sort((a, b) => a.depth - b.depth);
 
         terrainCtx.lineJoin = 'round';
-        terrainCtx.lineCap = 'round';
+        terrainCtx.lineWidth = 0.6;
         terrainCtx.fillStyle = fillCol;
 
         for (let i = 0; i < drawList.length; i++) {
             const item = drawList[i];
-            if (item.type === 0) {
-                const v0 = verts[item.i0], v1 = verts[item.i1], v2 = verts[item.i2], v3 = verts[item.i3];
-                const hNorm = clamp(item.maxH / 340, 0, 1);
-                const distFade = clamp(1 - Math.max(0, -item.depth - 200) / 1700, 0.08, 1);
-                const baseAlpha = 0.065 + 0.30 * hNorm;
-                const lineAlpha = baseAlpha * distFade * meshVis;
+            const v0 = verts[item.i0], v1 = verts[item.i1], v2 = verts[item.i2], v3 = verts[item.i3];
+            const hNorm = clamp(item.maxH / 210, 0, 1);
+            const distFade = clamp(1 - Math.max(0, -item.depth - 200) / 1700, 0.06, 1);
+            const baseAlpha = 0.045 + 0.23 * hNorm;
+            const lineAlpha = baseAlpha * distFade * meshVis;
 
-                terrainCtx.beginPath();
-                terrainCtx.moveTo(v0.sx, v0.sy);
-                terrainCtx.lineTo(v1.sx, v1.sy);
-                terrainCtx.lineTo(v2.sx, v2.sy);
-                terrainCtx.lineTo(v3.sx, v3.sy);
-                terrainCtx.closePath();
+            terrainCtx.beginPath();
+            terrainCtx.moveTo(v0.sx, v0.sy);
+            terrainCtx.lineTo(v1.sx, v1.sy);
+            terrainCtx.lineTo(v2.sx, v2.sy);
+            terrainCtx.lineTo(v3.sx, v3.sy);
+            terrainCtx.closePath();
 
-                if (flightAlpha > 0.01) {
-                    terrainCtx.fill();
-                }
-                terrainCtx.lineWidth = 0.8;
-                terrainCtx.strokeStyle = `rgba(${rgb}, ${lineAlpha.toFixed(3)})`;
-                terrainCtx.stroke();
-            } else {
-                const distFade = clamp(1 - Math.max(0, -item.depth - 220) / 1600, 0.14, 1);
-                const alpha = item.op * distFade * drapeVis;
-                terrainCtx.beginPath();
-                terrainCtx.moveTo(item.sx0, item.sy0);
-                terrainCtx.lineTo(item.sx1, item.sy1);
-                terrainCtx.lineWidth = item.sw;
-                terrainCtx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-                terrainCtx.stroke();
+            if (flightAlpha > 0.01) {
+                terrainCtx.fill();
             }
+            terrainCtx.strokeStyle = `rgba(${rgb}, ${lineAlpha.toFixed(3)})`;
+            terrainCtx.stroke();
         }
     }
 
