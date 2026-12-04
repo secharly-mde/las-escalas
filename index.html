@@ -14,31 +14,298 @@
     <meta property="og:image" content="https://lasescalas.uy/images/cover_las_escalas.jpg?v=46">
     <meta property="og:url" content="https://lasescalas.uy/">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="style.css?v=45">
+    <link rel="stylesheet" href="style.css?v=47">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-</head>
-<body>
-    <div class="noise"></div>
-    
-    <div class="visual-container">
-        <div class="bg-layer grid" id="bg-grid"></div>
-        <div class="scale-object square" id="scale-object"></div>
-    </div>
+    <style>
+        body.home-page {
+            background: #0D0E10;
+            color: #EEEBE4;
+            min-height: 100vh;
+        }
 
-    <div class="atlas-viewport" id="atlas-viewport" data-atlas="images/atlas/atlas_00_palabra.svg?v=45">
-        <div class="atlas-canvas" id="atlas-canvas"></div>
-    </div>
+        #home-terrain {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .home-main {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Full-bleed cartographic opening threshold (no book box!) */
+        .home-hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 5rem 2rem;
+            position: relative;
+        }
+
+        .home-title {
+            font-family: var(--sans-font);
+            font-weight: 300;
+            font-size: clamp(3rem, 8.2vw, 6.4rem);
+            letter-spacing: 0.26em;
+            line-height: 1.06;
+            text-transform: uppercase;
+            margin: 0 0 1.35rem 0;
+            padding-left: 0.26em;
+            text-shadow: 0 4px 48px rgba(13, 14, 16, 0.95);
+        }
+
+        .home-rule {
+            width: min(420px, 68vw);
+            height: 1px;
+            background: rgba(238, 235, 228, 0.26);
+            margin-bottom: 1.35rem;
+        }
+
+        .home-subtitle {
+            font-family: var(--mono-font);
+            font-size: clamp(0.72rem, 1.3vw, 0.88rem);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(238, 235, 228, 0.72);
+            margin-bottom: 1.8rem;
+            max-width: 640px;
+            line-height: 1.65;
+        }
+
+        .home-author {
+            font-family: var(--sans-font);
+            font-weight: 300;
+            font-size: clamp(0.82rem, 1.4vw, 0.98rem);
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: rgba(238, 235, 228, 0.88);
+            margin-bottom: 3rem;
+        }
+
+        .home-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+            max-width: 780px;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--mono-font);
+            font-size: 0.74rem;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 0.82rem 1.35rem;
+            border: 1px solid rgba(238, 235, 228, 0.34);
+            color: #EEEBE4;
+            background: rgba(13, 14, 16, 0.68);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.25s ease;
+        }
+
+        .home-btn:hover {
+            border-color: #EEEBE4;
+            background: #EEEBE4;
+            color: #0D0E10;
+        }
+
+        .home-btn.primary {
+            background: #EEEBE4;
+            color: #0D0E10;
+            border-color: #EEEBE4;
+            font-weight: 500;
+        }
+
+        .home-btn.primary:hover {
+            background: transparent;
+            color: #EEEBE4;
+        }
+
+        .home-scroll-cue {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--mono-font);
+            font-size: 0.66rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(238, 235, 228, 0.48);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .home-scroll-cue:hover {
+            color: #EEEBE4;
+        }
+
+        /* Architectural Table of Contents below the threshold */
+        .home-index-wrap {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 5.5rem 2rem 7rem 2rem;
+        }
+
+        .home-index-card {
+            background: rgba(16, 17, 21, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(238, 235, 228, 0.2);
+            padding: 3.2rem 3.4rem;
+        }
+
+        .index-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid rgba(238, 235, 228, 0.22);
+            padding-bottom: 1rem;
+            margin-bottom: 2.6rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .index-header h2 {
+            font-family: var(--mono-font);
+            font-size: 0.86rem;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .index-header span {
+            font-family: var(--mono-font);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            color: rgba(238, 235, 228, 0.5);
+            text-transform: uppercase;
+        }
+
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2.6rem 3.6rem;
+        }
+
+        .index-part-title {
+            font-family: var(--mono-font);
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
+            color: rgba(238, 235, 228, 0.48);
+            text-transform: uppercase;
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid rgba(238, 235, 228, 0.12);
+        }
+
+        .index-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .index-list a {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 0.52rem 0.6rem;
+            margin: 0 -0.6rem;
+            color: #EEEBE4;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .index-list a:hover {
+            background: #EEEBE4;
+            color: #0D0E10;
+        }
+
+        .index-ch-name {
+            font-family: var(--sans-font);
+            font-weight: 300;
+            font-size: 1.02rem;
+            letter-spacing: 0.03em;
+        }
+
+        .index-ch-num {
+            font-family: var(--mono-font);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            opacity: 0.55;
+            flex-shrink: 0;
+        }
+
+        .index-footer {
+            margin-top: 3rem;
+            padding-top: 1.6rem;
+            border-top: 1px solid rgba(238, 235, 228, 0.16);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-family: var(--mono-font);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            color: rgba(238, 235, 228, 0.52);
+            text-transform: uppercase;
+        }
+
+        .index-footer a {
+            color: rgba(238, 235, 228, 0.82);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(238, 235, 228, 0.3);
+            padding-bottom: 2px;
+        }
+
+        .index-footer a:hover {
+            color: #EEEBE4;
+            border-color: #EEEBE4;
+        }
+
+        @media (max-width: 768px) {
+            .home-index-card {
+                padding: 2rem 1.4rem;
+            }
+            .index-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="home-page invert">
+    <div class="noise"></div>
+    <canvas id="home-terrain"></canvas>
 
     <div class="ui-overlay">
         <a href="index.html" class="ui-top-left">LAS ESCALAS<br>CARLOS SERVETTO + ANTIGRAVITY</a>
         <div class="ui-top-right dropdown">
-            <div class="dropdown-trigger">LA PALABRA ▾</div>
+            <div class="dropdown-trigger">ÍNDICE ▾</div>
             <div class="dropdown-content">
-                <div class="menu-part">PRELIMINARES</div>
+                <div class="menu-part">INICIO</div>
+                <a href="index.html" class="is-current">Portada &amp; índice</a>
                 <a href="nota_del_autor.html">Nota del autor</a>
-                <a href="index.html">La palabra</a>
+                <a href="laminas.html">Fondos &amp; láminas</a>
+
+                <div class="menu-part">PRÓLOGO</div>
+                <a href="la_palabra.html">La palabra</a>
                 
                 <div class="menu-part">PARTE I: EL OJO QUE ENCUADRA</div>
                 <a href="capitulo_01.html">La mirada</a>
@@ -68,86 +335,275 @@
                 <a href="capitulo_18.html">Epílogo</a>
             </div>
         </div>
-        <div class="ui-bottom-left" id="scroll-indicator">DESPLAZAR ↓</div>
-        <div class="ui-bottom-right" id="scale-metric">ESCALA<br>1:1</div>
     </div>
 
-    <main class="content-scroll">
-        <!-- Portada Principal del Libro -->
-        <section id="portada-libro" data-sec="book-cover" class="step hero is-active" data-scale="1" data-metric="X" data-shape="square" data-invert="false" data-cam-x="1800" data-cam-y="1200" data-cam-zoom="1.0">
-            <div class="book-cover-hero">
-                <div class="book-cover-frame">
-                    <img src="images/cover_las_escalas.jpg?v=46" alt="Portada de Las Escalas — Carlos Servetto + Antigravity">
+    <main class="home-main">
+        <section class="home-hero">
+            <h1 class="home-title">LAS ESCALAS</h1>
+            <div class="home-rule"></div>
+            <p class="home-subtitle">Un ensayo sobre la medida de todas las cosas</p>
+            <div class="home-author">CARLOS SERVETTO + ANTIGRAVITY</div>
+            <div class="home-actions">
+                <a href="la_palabra.html" class="home-btn primary">COMENZAR LECTURA →</a>
+                <a href="nota_del_autor.html" class="home-btn">NOTA DEL AUTOR</a>
+                <a href="laminas.html" class="home-btn">FONDOS &amp; LÁMINAS</a>
+                <a href="las_escalas.epub" class="home-btn" download>DESCARGAR EPUB</a>
+            </div>
+            <a href="#indice" class="home-scroll-cue">ÍNDICE COMPLETO ↓</a>
+        </section>
+
+        <section id="indice" class="home-index-wrap">
+            <div class="home-index-card">
+                <div class="index-header">
+                    <h2>CARTOGRAFÍA DEL LIBRO</h2>
+                    <span>18 MAPAS · 5 PARTES · 1:X</span>
                 </div>
-                <div class="book-cover-meta">
-                    <div class="book-kicker">ENSAYO INTERACTIVO · 1:X</div>
-                    <h1 class="book-main-title">LAS ESCALAS</h1>
-                    <div class="book-subtitle">Un ensayo sobre la medida de todas las cosas</div>
-                    <div class="book-author">CARLOS SERVETTO + ANTIGRAVITY</div>
-                    <div class="book-actions">
-                        <a href="#portada" class="book-btn primary">COMENZAR LECTURA ↓</a>
-                        <a href="nota_del_autor.html" class="book-btn">NOTA DEL AUTOR</a>
-                        <a href="las_escalas.epub" class="book-btn" download>DESCARGAR EPUB</a>
+                <div class="index-grid">
+                    <div>
+                        <div class="index-part-title">PRELIMINARES</div>
+                        <ul class="index-list">
+                            <li><a href="nota_del_autor.html"><span class="index-ch-name">Nota del autor</span><span class="index-ch-num">NOTA</span></a></li>
+                            <li><a href="la_palabra.html"><span class="index-ch-name">La palabra</span><span class="index-ch-num">PRÓLOGO</span></a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="index-part-title">PARTE I · EL OJO QUE ENCUADRA</div>
+                        <ul class="index-list">
+                            <li><a href="capitulo_01.html"><span class="index-ch-name">La mirada</span><span class="index-ch-num">CAP. I</span></a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="index-part-title">PARTE II · LAS DIMENSIONES DE LA ESCALA</div>
+                        <ul class="index-list">
+                            <li><a href="capitulo_03.html"><span class="index-ch-name">El tiempo</span><span class="index-ch-num">CAP. II</span></a></li>
+                            <li><a href="capitulo_04.html"><span class="index-ch-name">El espacio</span><span class="index-ch-num">CAP. III</span></a></li>
+                            <li><a href="capitulo_05.html"><span class="index-ch-name">La complejidad</span><span class="index-ch-num">CAP. IV</span></a></li>
+                            <li><a href="capitulo_06.html"><span class="index-ch-name">La sociedad</span><span class="index-ch-num">CAP. V</span></a></li>
+                            <li><a href="capitulo_07.html"><span class="index-ch-name">La información</span><span class="index-ch-num">CAP. VI</span></a></li>
+                            <li><a href="capitulo_08.html"><span class="index-ch-name">La energía</span><span class="index-ch-num">CAP. VII</span></a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="index-part-title">PARTE III · LA ESCALA COMO INSTRUMENTO</div>
+                        <ul class="index-list">
+                            <li><a href="capitulo_09.html"><span class="index-ch-name">La música</span><span class="index-ch-num">CAP. VIII</span></a></li>
+                            <li><a href="capitulo_10.html"><span class="index-ch-name">La imagen</span><span class="index-ch-num">CAP. IX</span></a></li>
+                            <li><a href="capitulo_11.html"><span class="index-ch-name">El relato</span><span class="index-ch-num">CAP. X</span></a></li>
+                            <li><a href="capitulo_12.html"><span class="index-ch-name">El plano</span><span class="index-ch-num">CAP. XI</span></a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="index-part-title">PARTE IV · VIVIR EN LA ESCALA CORRECTA</div>
+                        <ul class="index-list">
+                            <li><a href="capitulo_13.html"><span class="index-ch-name">El sufrimiento</span><span class="index-ch-num">CAP. XII</span></a></li>
+                            <li><a href="capitulo_14.html"><span class="index-ch-name">La decisión</span><span class="index-ch-num">CAP. XIII</span></a></li>
+                            <li><a href="capitulo_15.html"><span class="index-ch-name">El amor</span><span class="index-ch-num">CAP. XIV</span></a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="index-part-title">PARTE V · MÁS ALLÁ DE LA ESCALA HUMANA</div>
+                        <ul class="index-list">
+                            <li><a href="capitulo_16.html"><span class="index-ch-name">Lo inconmensurable</span><span class="index-ch-num">CAP. XV</span></a></li>
+                            <li><a href="capitulo_17.html"><span class="index-ch-name">El futuro</span><span class="index-ch-num">CAP. XVI</span></a></li>
+                            <li><a href="capitulo_18.html"><span class="index-ch-name">Volver a la tónica</span><span class="index-ch-num">EPÍLOGO</span></a></li>
+                        </ul>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <section id="portada" data-sec="hero-1" class="step hero" data-scale="1" data-metric="1" data-shape="square" data-layer="word-matrix" data-cam-x="1800" data-cam-y="1200" data-cam-zoom="1.05">
-            <h1>LA<br>PALABRA</h1>
-        </section>
-
-        <section id="fragmento-1" data-sec="sec-1" class="step" data-scale="1.2" data-metric="1.5" data-shape="square" data-layer="word-noise" data-cam-x="2976" data-cam-y="516" data-cam-zoom="2.9" data-cam-rot="10">
-            <div class="text-block">
-                <p>Hay una palabra que contiene este libro entero, y es la que le da título.</p>
-                <p><em>Escala</em> viene del latín <em>scala</em>: escalera, peldaño, tramo de una subida. Su origen se remonta a una antigua raíz indoeuropea vinculada con trepar. La palabra, desde el principio, nombra una operación: pasar de un nivel a otro. Moverse entre alturas.</p>
-                <p>Del latín pasó a las lenguas romances y desde ahí se dispersó, como las semillas de los cardos, hacia significados que hoy casi no parecen pertenecer a la misma palabra.</p>
-            </div>
-        </section>
-
-        <section id="fragmento-2" data-sec="sec-2" class="step" data-scale="1.5" data-metric="2" data-shape="circle" data-layer="word-matrix" data-cam-x="661" data-cam-y="1852" data-cam-zoom="2.4" data-cam-rot="-12">
-            <div class="text-block">
-                <p>La escala de un mapa es la relación entre el tamaño del dibujo y el tamaño de lo dibujado. Hacer escala en un viaje es detenerse en un punto intermedio, un puerto o un aeropuerto donde el avión se posa antes de seguir: la escala es la pausa entre dos distancias, el peldaño entre dos tramos del recorrido. Escalar una montaña es trepar por ella, subir de un nivel a otro con las manos y los pies. Y la escala musical —do, re, mi, fa, sol, la, si— es una sucesión de alturas sonoras: una escalera acústica que asciende hasta que una nota vuelve a aparecer más arriba, reconocible y distinta a la vez, como si al llegar al último peldaño empezara otra escalera encima.</p>
-            </div>
-        </section>
-
-        <section id="fragmento-3" data-sec="sec-3" class="step" data-scale="2" data-metric="4" data-shape="circle" data-layer="word-fragment" data-cam-x="1850" data-cam-y="553" data-cam-zoom="2.8" data-cam-rot="8">
-            <div class="text-block">
-                <p>Todas estas acepciones parecen distintas. No lo son. Todas contienen la misma operación: cambiar de nivel.</p>
-                <p>Este libro es sobre eso.</p>
-            </div>
-        </section>
-
-        <section id="fragmento-4" data-sec="sec-4" class="step" data-scale="0.2" data-metric="0.005" data-shape="dot" data-invert="true" data-layer="word-fragment" data-cam-x="2824" data-cam-y="1801" data-cam-zoom="3.0" data-cam-rot="-11">
-            <div class="text-block">
-                <p>La historia de la ciencia puede leerse, en gran medida, como la historia de estos desplazamientos. Cuando miramos hacia abajo, hacia escalas cada vez menores, la materia pierde las propiedades que parecían definirla. La solidez desaparece. Los objetos dejan de comportarse como objetos familiares. En el dominio cuántico aparecen probabilidades, superposiciones y fenómenos para los cuales nuestra experiencia cotidiana sirve de poco.</p>
-                <p>Cuando miramos hacia arriba, hacia escalas astronómicas, también cambia el mundo: la gravedad curva el espacio y el tiempo, las estrellas colapsan, las galaxias se agrupan en estructuras que atraviesan distancias que ninguna intuición humana puede abarcar. Las dos descripciones funcionan con una precisión extraordinaria dentro de sus dominios. Y todavía no sabemos cómo hacerlas encajar completamente entre sí.</p>
-            </div>
-        </section>
-        
-        <section id="fragmento-5" data-sec="sec-5" class="step" data-scale="1" data-metric="1" data-shape="line" data-invert="false" data-layer="word-matrix" data-cam-x="613" data-cam-y="633" data-cam-zoom="2.7" data-cam-rot="12">
-            <div class="text-block">
-                <p>Nuestra percepción natural quedó atrapada en el medio. Vivimos dentro de una franja estrechísima de tamaños, tiempos y energías, moldeada por aquello que nuestros antepasados necesitaban distinguir para sobrevivir. Vemos piedras, árboles, cuerpos, animales, distancias recorribles. Escuchamos una pequeña porción de las vibraciones del aire. Percibimos segundos, días, estaciones, vidas. Fuera de esa ventana ocurre casi todo.</p>
-                <p>Y el problema no es solo de espacio. Una montaña parece inmóvil a la escala de una vida humana. Durante siglos puede servir como emblema de permanencia. Pero a escala geológica se eleva, se fractura, se erosiona y desaparece. Continentes enteros se desplazan. Océanos se abren y se cierran. La piedra, mirada durante suficiente tiempo, empieza a comportarse como algo que fluye. Muchas de las cosas que llamamos permanentes son simplemente procesos demasiado lentos para nuestros ojos. La solidez del mundo depende, en parte, de nuestra miopía temporal.</p>
-            </div>
-        </section>
-
-        <section id="cierre" data-sec="hero-2" class="step" data-scale="1" data-metric="1" data-shape="square" data-layer="word-matrix" data-cam-x="1758" data-cam-y="1652" data-cam-zoom="2.5" data-cam-rot="-6">
-            <div class="text-block">
-                <p>La pregunta de este libro es qué ocurre cuando llevamos esta idea hasta el final. Qué sucede cuando comprendemos que la escala en la que observamos algo no es una propiedad secundaria de la observación, sino una de las condiciones que determinan qué aparece, qué desaparece y qué significado adquiere aquello que tenemos enfrente. A una escala hay individuos; a otra, poblaciones; a otra, especies; a otra, genes que atraviesan cuerpos durante millones de años. A una escala una roca es un objeto inmóvil; a otra, una estructura cristalina; a otra, un conjunto de átomos vibrando; a otra, materia sometida a presiones y temperaturas capaces de doblar continentes. Nada de eso es menos real que lo demás. Pero ninguna escala contiene por sí sola el mundo entero.</p>
-                <br>
-                <p>La escala, en este libro, no es solamente una metáfora. Es una herramienta de selección. Un instrumento que vuelve visibles ciertas cosas al mismo tiempo que condena otras a desaparecer. Cada escala ilumina algo. Cada escala mutila algo. Cambiar de escala no consiste entonces en alejarse de la realidad. Consiste en descubrir cuántas realidades distintas estaban ocurriendo en el mismo lugar mientras nosotros mirábamos una sola.</p>
-                <br>
-                <p>Y quizás eso sea lo inquietante. Que el mundo no cambie cuando cambiamos de escala. Que siempre haya sido así. Que debajo de cada peldaño haya otro. Y debajo de ese, otro más.</p>
-                
-                <br><br><br>
-                <div style="text-align: center;">
-                    <a href="capitulo_01.html" class="nav-button">>> LA MIRADA</a>
+                <div class="index-footer">
+                    <span>MONTEVIDEO, URUGUAY · 2026</span>
+                    <span>
+                        <a href="laminas.html">FONDOS 4K &amp; LÁMINAS</a> ·
+                        <a href="las_escalas.epub" download>EDICIÓN EPUB</a>
+                    </span>
                 </div>
             </div>
         </section>
     </main>
 
-    <script src="script.js?v=45"></script>
+    <script>
+        // Dropdown toggle on Home
+        document.addEventListener('DOMContentLoaded', () => {
+            const dd = document.querySelector('.ui-top-right.dropdown');
+            if (dd) {
+                dd.querySelector('.dropdown-trigger').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    dd.classList.toggle('is-open');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!dd.contains(e.target)) dd.classList.remove('is-open');
+                });
+            }
+
+            // Live 3D CAD Wireframe Mountain Landscape + Concentric Logarithmic Scale Rings
+            const canvas = document.getElementById('home-terrain');
+            const ctx = canvas.getContext('2d');
+            const cols = 60, rows = 42;
+            const minX = -1500, maxX = 1500;
+            const minY = -1200, maxY = 1200;
+
+            const peaks = [
+                { x: -780, y: -380, amp: 240, rx: 460, ry: 280, ang: -0.4 },
+                { x:  720, y: -420, amp: 260, rx: 480, ry: 270, ang:  0.35 },
+                { x: -840, y:  420, amp: 220, rx: 440, ry: 290, ang:  0.5 },
+                { x:  860, y:  380, amp: 235, rx: 460, ry: 260, ang: -0.45 },
+                { x:    0, y: -760, amp: 270, rx: 640, ry: 280, ang:  0.08 },
+                { x:  120, y:  780, amp: 210, rx: 580, ry: 260, ang: -0.15 },
+                { x: -1250, y:  20, amp: 250, rx: 380, ry: 480, ang:  0.2 },
+                { x:  1250, y: -40, amp: 250, rx: 380, ry: 480, ang: -0.2 },
+            ];
+
+            const verts = [];
+            for (let r = 0; r < rows; r++) {
+                const y = minY + (r / (rows - 1)) * (maxY - minY);
+                for (let c = 0; c < cols; c++) {
+                    const x = minX + (c / (cols - 1)) * (maxX - minX);
+                    let h = 0;
+                    for (const pk of peaks) {
+                        const dx = x - pk.x, dy = y - pk.y;
+                        const ca = Math.cos(pk.ang), sa = Math.sin(pk.ang);
+                        const u = dx * ca + dy * sa, v = -dx * sa + dy * ca;
+                        const d2 = (u / pk.rx) ** 2 + (v / pk.ry) ** 2;
+                        if (d2 < 7) h += pk.amp * Math.exp(-d2 * 1.15);
+                    }
+                    h += 24 * Math.sin(x * 0.0055 + y * 0.0034) * Math.cos(y * 0.0042 - x * 0.0021);
+                    h = Math.max(0, h);
+                    // Gentle central valley cradle behind the title
+                    const dist0 = Math.hypot(x, y);
+                    if (dist0 < 480) {
+                        const t = dist0 / 480;
+                        h *= t * t * (3 - 2 * t) * 0.55;
+                    }
+                    verts.push({ x, y, z: h, sx: 0, sy: 0, sz: 0, vis: false });
+                }
+            }
+
+            const quads = [];
+            for (let r = 0; r < rows - 1; r++) {
+                for (let c = 0; c < cols - 1; c++) {
+                    const i0 = r * cols + c;
+                    const i1 = i0 + 1, i2 = i0 + cols + 1, i3 = i0 + cols;
+                    const maxH = Math.max(verts[i0].z, verts[i1].z, verts[i2].z, verts[i3].z);
+                    quads.push({ i0, i1, i2, i3, maxH, depth: 0 });
+                }
+            }
+
+            let mouseX = 0, mouseY = 0;
+            let curMx = 0, curMy = 0;
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+                mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            }, { passive: true });
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.round(window.innerWidth * dpr);
+                canvas.height = Math.round(window.innerHeight * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resize, { passive: true });
+            resize();
+
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function frame(now) {
+                const t = reduced ? 0 : now * 0.00018;
+                curMx += (mouseX - curMx) * 0.04;
+                curMy += (mouseY - curMy) * 0.04;
+
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                ctx.clearRect(0, 0, w, h);
+
+                const scrollFrac = Math.min(1, window.scrollY / Math.max(1, h));
+                const P = 760;
+                const pitchDeg = 56 - scrollFrac * 14 + curMy * 4;
+                const bankDeg = Math.sin(t) * 4.5 + curMx * 6;
+                const radP = pitchDeg * Math.PI / 180;
+                const radB = bankDeg * Math.PI / 180;
+                const cosP = Math.cos(radP), sinP = Math.sin(radP);
+                const cosB = Math.cos(radB), sinB = Math.sin(radB);
+
+                const scale = Math.min(w, h) / 1150;
+                const driftX = Math.sin(t * 0.9) * 140 + curMx * 90;
+                const driftY = Math.cos(t * 0.7) * 110 + scrollFrac * 260;
+                const sx0 = w * 0.5;
+                const sy0 = h * 0.54;
+                const zLift = 190;
+
+                for (let i = 0; i < verts.length; i++) {
+                    const v = verts[i];
+                    const x1 = (v.x - driftX) * scale;
+                    const y1 = (v.y - driftY) * scale;
+                    const z1 = v.z * scale;
+
+                    const x2 = x1 * cosB - y1 * sinB;
+                    const y2 = x1 * sinB + y1 * cosB;
+                    const y3 = y2 * cosP - z1 * sinP;
+                    const z4 = y2 * sinP + z1 * cosP - zLift;
+
+                    if (z4 < P - 80) {
+                        const k = P / (P - z4);
+                        v.sx = sx0 + x2 * k;
+                        v.sy = sy0 + y3 * k;
+                        v.sz = z4;
+                        v.vis = true;
+                    } else {
+                        v.vis = false;
+                    }
+                }
+
+                const drawList = [];
+                for (let i = 0; i < quads.length; i++) {
+                    const q = quads[i];
+                    const v0 = verts[q.i0], v1 = verts[q.i1], v2 = verts[q.i2], v3 = verts[q.i3];
+                    if (!v0.vis || !v1.vis || !v2.vis || !v3.vis) continue;
+                    q.depth = (v0.sz + v1.sz + v2.sz + v3.sz) * 0.25;
+                    drawList.push(q);
+                }
+                drawList.sort((a, b) => a.depth - b.depth);
+
+                ctx.fillStyle = '#0D0E10';
+                ctx.lineWidth = 0.65;
+                ctx.lineJoin = 'round';
+
+                for (let i = 0; i < drawList.length; i++) {
+                    const q = drawList[i];
+                    const v0 = verts[q.i0], v1 = verts[q.i1], v2 = verts[q.i2], v3 = verts[q.i3];
+                    const hNorm = Math.min(1, q.maxH / 230);
+                    const distFade = Math.max(0.05, Math.min(1, 1 - Math.max(0, -q.depth - 140) / 1450));
+                    const alpha = (0.045 + 0.24 * hNorm) * distFade;
+
+                    ctx.beginPath();
+                    ctx.moveTo(v0.sx, v0.sy);
+                    ctx.lineTo(v1.sx, v1.sy);
+                    ctx.lineTo(v2.sx, v2.sy);
+                    ctx.lineTo(v3.sx, v3.sy);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.strokeStyle = `rgba(238, 235, 228, ${alpha.toFixed(3)})`;
+                    ctx.stroke();
+                }
+
+                // Subtle concentric logarithmic scale reticle woven into the open canvas
+                const baseR = Math.min(w, h) * 0.42;
+                ctx.strokeStyle = 'rgba(238, 235, 228, 0.08)';
+                ctx.lineWidth = 0.9;
+                [1, 0.68, 0.42].forEach(f => {
+                    ctx.beginPath();
+                    ctx.arc(w * 0.5, h * 0.5, baseR * f, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+
+                if (!reduced) requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        });
+    </script>
 </body>
 </html>
