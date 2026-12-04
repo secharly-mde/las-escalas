@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fondos &amp; Láminas — LAS ESCALAS</title>
-    <meta name="description" content="Galería de mapas, diagramas y fondos de escritorio 4K y móvil de Las Escalas, por Carlos Servetto + Antigravity.">
+    <meta name="description" content="Colección curada de objetos visuales y fondos de escritorio 4K y móvil de Las Escalas, por Carlos Servetto + Antigravity.">
     <meta name="author" content="Carlos Servetto + Antigravity">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="canonical" href="https://lasescalas.uy/laminas.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Fondos & Láminas — LAS ESCALAS">
-    <meta property="og:description" content="Descargá los mapas vectoriales y láminas de Las Escalas en 4K para escritorio y móvil.">
+    <meta property="og:description" content="Descargá las piezas geométricas y diagramas de Las Escalas en 4K para escritorio y móvil.">
     <meta property="og:image" content="https://lasescalas.uy/images/cover_las_escalas.jpg?v=46">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="style.css?v=47">
@@ -57,7 +57,7 @@
             font-size: 0.74rem;
             letter-spacing: 0.08em;
             color: var(--muted-color);
-            max-width: 620px;
+            max-width: 640px;
             line-height: 1.65;
             text-transform: uppercase;
         }
@@ -117,6 +117,7 @@
             align-items: center;
             justify-content: center;
             border-bottom: 1px solid var(--border-color);
+            padding: 1.4rem;
             transition: background-color 0.5s ease, color 0.5s ease;
         }
 
@@ -124,15 +125,18 @@
             width: 100%;
             height: 100%;
             display: block;
-            padding: 0.75rem;
         }
 
         .art-preview img {
             width: 100%;
             height: 100%;
             object-fit: contain;
-            background: #0D0E10;
             display: block;
+        }
+
+        .art-preview.is-cover {
+            padding: 0;
+            background: #0D0E10;
         }
 
         .art-body {
@@ -152,13 +156,22 @@
         .art-title {
             font-family: var(--sans-font);
             font-weight: 400;
-            font-size: 1rem;
-            letter-spacing: 0.04em;
+            font-size: 0.98rem;
+            letter-spacing: 0.03em;
+        }
+
+        .art-sub {
+            font-family: var(--mono-font);
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            color: var(--muted-color);
+            text-transform: uppercase;
+            margin-top: -0.45rem;
         }
 
         .art-num {
             font-family: var(--mono-font);
-            font-size: 0.66rem;
+            font-size: 0.64rem;
             letter-spacing: 0.12em;
             color: var(--muted-color);
             text-transform: uppercase;
@@ -176,7 +189,7 @@
             font-size: 0.66rem;
             letter-spacing: 0.09em;
             text-transform: uppercase;
-            padding: 0.48rem 0.72rem;
+            padding: 0.48rem 0.76rem;
             border: 1px solid var(--border-color);
             background: transparent;
             color: var(--text-color);
@@ -196,6 +209,17 @@
             pointer-events: none;
         }
 
+        /* Hidden offscreen SVG sandbox for exact getBBox() measurement */
+        #svg-measure-stage {
+            position: fixed;
+            left: -99999px;
+            top: -99999px;
+            width: 3600px;
+            height: 2400px;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
         @media (max-width: 640px) {
             .gallery-grid {
                 grid-template-columns: 1fr;
@@ -208,6 +232,7 @@
 </head>
 <body class="gallery-page invert">
     <div class="noise"></div>
+    <div id="svg-measure-stage" aria-hidden="true"></div>
 
     <div class="ui-overlay">
         <a href="index.html" class="ui-top-left">LAS ESCALAS<br>CARLOS SERVETTO + ANTIGRAVITY</a>
@@ -256,7 +281,7 @@
         <header class="gallery-header">
             <div class="gallery-title-group">
                 <h1>FONDOS &amp; LÁMINAS</h1>
-                <p>Los mapas vectoriales y láminas editoriales de Las Escalas, listos para descargar en 4K para escritorio (3840×2160), móvil (1290×2796) o lámina 2:3.</p>
+                <p>Selección curada de objetos geométricos del libro, aislados y compuestos en formato de lámina para escritorio 4K (3840×2160) y móvil (1290×2796).</p>
             </div>
             <div class="theme-switcher" role="group" aria-label="Tono de los fondos">
                 <button type="button" class="theme-btn is-active" data-mode="dark">OBSIDIANA</button>
@@ -268,32 +293,85 @@
     </main>
 
     <script>
+        // Curated collection of individual upright section objects (not full scattered maps!)
         const ITEMS = [
-            { id: 'portada', num: 'PORTADA', title: 'Las Escalas (Oficial)', img: 'images/cover_las_escalas.jpg?v=46', plate: 'images/cover_las_escalas.jpg?v=46', href: 'index.html' },
-            { id: '01_mirada', num: 'CAP. I', title: 'La mirada', svg: 'images/atlas/atlas_01_mirada.svg?v=44', plate: 'images/laminas/lamina_01_la_mirada.jpg', href: 'capitulo_01.html' },
-            { id: '02_tiempo', num: 'CAP. II', title: 'El tiempo', svg: 'images/atlas/atlas_02_tiempo.svg?v=44', plate: 'images/laminas/lamina_02_el_tiempo.jpg', href: 'capitulo_03.html' },
-            { id: '03_espacio', num: 'CAP. III', title: 'El espacio', svg: 'images/atlas/atlas_03_espacio.svg?v=44', plate: 'images/laminas/lamina_03_el_espacio.jpg', href: 'capitulo_04.html' },
-            { id: '04_complejidad', num: 'CAP. IV', title: 'La complejidad', svg: 'images/atlas/atlas_04_complejidad.svg?v=44', plate: 'images/laminas/lamina_04_la_complejidad.jpg', href: 'capitulo_05.html' },
-            { id: '05_sociedad', num: 'CAP. V', title: 'La sociedad', svg: 'images/atlas/atlas_05_sociedad.svg?v=44', plate: 'images/laminas/lamina_05_la_sociedad.jpg', href: 'capitulo_06.html' },
-            { id: '06_informacion', num: 'CAP. VI', title: 'La información', svg: 'images/atlas/atlas_06_informacion.svg?v=44', plate: 'images/laminas/lamina_06_la_informacion.jpg', href: 'capitulo_07.html' },
-            { id: '07_energia', num: 'CAP. VII', title: 'La energía', svg: 'images/atlas/atlas_07_energia.svg?v=44', plate: 'images/laminas/lamina_07_la_energia.jpg', href: 'capitulo_08.html' },
-            { id: '08_musica', num: 'CAP. VIII', title: 'La música', svg: 'images/atlas/atlas_08_musica.svg?v=40', plate: 'images/laminas/lamina_08_la_musica.jpg', href: 'capitulo_09.html' },
-            { id: '09_imagen', num: 'CAP. IX', title: 'La imagen', svg: 'images/atlas/atlas_09_imagen.svg?v=44', plate: 'images/laminas/lamina_09_la_imagen.jpg', href: 'capitulo_10.html' },
-            { id: '10_relato', num: 'CAP. X', title: 'El relato', svg: 'images/atlas/atlas_10_relato.svg?v=44', plate: 'images/laminas/lamina_10_el_relato.jpg', href: 'capitulo_11.html' },
-            { id: '11_plano', num: 'CAP. XI', title: 'El plano', svg: 'images/atlas/atlas_11_plano.svg?v=44', plate: 'images/laminas/lamina_11_el_plano.jpg', href: 'capitulo_12.html' },
-            { id: '12_sufrimiento', num: 'CAP. XII', title: 'El sufrimiento', svg: 'images/atlas/atlas_12_sufrimiento.svg?v=44', plate: 'images/laminas/lamina_12_el_sufrimiento.jpg', href: 'capitulo_13.html' },
-            { id: '13_decision', num: 'CAP. XIII', title: 'La decisión', svg: 'images/atlas/atlas_13_decision.svg?v=44', plate: 'images/laminas/lamina_13_la_decision.jpg', href: 'capitulo_14.html' },
-            { id: '14_amor', num: 'CAP. XIV', title: 'El amor', svg: 'images/atlas/atlas_14_amor.svg?v=44', plate: 'images/laminas/lamina_14_el_amor.jpg', href: 'capitulo_15.html' },
-            { id: '15_inconmensurable', num: 'CAP. XV', title: 'Lo inconmensurable', svg: 'images/atlas/atlas_15_inconmensurable.svg?v=44', plate: 'images/laminas/lamina_15_lo_inconmensurable.jpg', href: 'capitulo_16.html' },
-            { id: '16_futuro', num: 'CAP. XVI', title: 'El futuro', svg: 'images/atlas/atlas_16_futuro.svg?v=44', plate: 'images/laminas/lamina_16_el_futuro.jpg', href: 'capitulo_17.html' },
-            { id: '17_epilogo', num: 'EPÍLOGO', title: 'Volver a la tónica', svg: 'images/atlas/atlas_17_epilogo.svg?v=44', plate: 'images/laminas/lamina_17_epilogo.jpg', href: 'capitulo_18.html' }
+            { id: 'portada',           num: 'PORTADA',  title: 'Las Escalas (1:X)',        chapter: 'Edición oficial',          img: 'images/cover_las_escalas.jpg?v=46', href: 'index.html' },
+            { id: 'hoffman_prisma',    num: 'CAP. I',   title: 'La interfaz (Prisma)',     chapter: 'La mirada · Sec. III',     svg: 'images/atlas/atlas_01_mirada.svg?v=44',          station: 3, href: 'capitulo_01.html#la-interfaz' },
+            { id: 'wheeler_bits',      num: 'CAP. I',   title: 'It from Bit',              chapter: 'La mirada · Sec. VI',      svg: 'images/atlas/atlas_01_mirada.svg?v=44',          station: 6, href: 'capitulo_01.html#el-sustrato' },
+            { id: 'siccar_point',      num: 'CAP. II',  title: 'Siccar Point (1788)',      chapter: 'El tiempo · Sec. I',       svg: 'images/atlas/atlas_02_tiempo.svg?v=44',          station: 1, href: 'capitulo_03.html#siccar-point' },
+            { id: 'cono_luz',          num: 'CAP. II',  title: 'Cono de luz de Minkowski', chapter: 'El tiempo · Sec. IV',      svg: 'images/atlas/atlas_02_tiempo.svg?v=44',          station: 4, href: 'capitulo_03.html#el-espejismo-del-pasado' },
+            { id: 'reticulo_atomico',  num: 'CAP. III', title: 'Lo que vive debajo',       chapter: 'El espacio · Sec. III',    svg: 'images/atlas/atlas_03_espacio.svg?v=44',         station: 3, href: 'capitulo_04.html#lo-que-vive-debajo' },
+            { id: 'voyager_mota',      num: 'CAP. III', title: 'La mota de polvo',         chapter: 'El espacio · Sec. VII',    svg: 'images/atlas/atlas_03_espacio.svg?v=44',         station: 7, href: 'capitulo_04.html#la-mota-de-polvo' },
+            { id: 'lorenz',            num: 'CAP. IV',  title: 'Atractor de Lorenz',       chapter: 'La complejidad · Sec. IV', svg: 'images/atlas/atlas_04_complejidad.svg?v=44',     station: 4, href: 'capitulo_05.html#el-problema-dificil' },
+            { id: 'mandelbrot_koch',   num: 'CAP. IV',  title: 'La costa fractal',         chapter: 'La complejidad · Sec. V',  svg: 'images/atlas/atlas_04_complejidad.svg?v=44',     station: 5, href: 'capitulo_05.html#la-costa-que-no-se-puede-medir' },
+            { id: 'dunbar',            num: 'CAP. V',   title: 'El número de Dunbar',      chapter: 'La sociedad · Sec. I',     svg: 'images/atlas/atlas_05_sociedad.svg?v=44',        station: 1, href: 'capitulo_06.html#el-numero-de-dunbar' },
+            { id: 'babel_hex',         num: 'CAP. VI',  title: 'La biblioteca total',      chapter: 'La información · Sec. II', svg: 'images/atlas/atlas_06_informacion.svg?v=44',     station: 2, href: 'capitulo_07.html#la-biblioteca-total' },
+            { id: 'sol_energia',       num: 'CAP. VII', title: 'La estrella (3,8×10²⁶ W)', chapter: 'La energía · Sec. IV',     svg: 'images/atlas/atlas_07_energia.svg?v=44',         station: 4, href: 'capitulo_08.html#la-estrella' },
+            { id: 'coma_pitagorica',   num: 'CAP. VIII',title: 'La coma pitagórica',       chapter: 'La música · Sec. III',     svg: 'images/atlas/atlas_08_musica.svg?v=40',          station: 3, href: 'capitulo_09.html#el-lobo-y-el-temperamento' },
+            { id: 'helice_shepard',    num: 'CAP. VIII',title: 'La espiral tonal',         chapter: 'La música · Sec. VII',     svg: 'images/atlas/atlas_08_musica.svg?v=40',          station: 7, href: 'capitulo_09.html#la-espiral' },
+            { id: 'spiral_jetty',      num: 'CAP. IX',  title: 'Spiral Jetty (Smithson)',  chapter: 'La imagen · Sec. IV',      svg: 'images/atlas/atlas_09_imagen.svg?v=44',          station: 4, href: 'capitulo_10.html#la-tierra' },
+            { id: 'iceberg_hemingway', num: 'CAP. X',   title: 'El bisturí (Iceberg 1/8)', chapter: 'El relato · Sec. II',      svg: 'images/atlas/atlas_10_relato.svg?v=44',          station: 2, href: 'capitulo_11.html#el-bisturi' },
+            { id: 'match_cut',         num: 'CAP. XI',  title: 'Fósforo → Sol',            chapter: 'El plano · Sec. III',      svg: 'images/atlas/atlas_11_plano.svg?v=44',           station: 3, href: 'capitulo_12.html#el-desierto' },
+            { id: 'bascula_buffett',   num: 'CAP. XIII',title: 'La báscula (60 años)',     chapter: 'La decisión · Sec. IV',    svg: 'images/atlas/atlas_13_decision.svg?v=44',        station: 4, href: 'capitulo_14.html#la-bascula' },
+            { id: 'dos_soledades',     num: 'CAP. XIV', title: 'Dos soledades (Rilke)',    chapter: 'El amor · Sec. IV',        svg: 'images/atlas/atlas_14_amor.svg?v=44',            station: 4, href: 'capitulo_15.html#la-distancia-aprendida' },
+            { id: 'keeling',           num: 'CAP. XVI', title: 'Curva de Keeling (CO₂)',   chapter: 'El futuro · Sec. II',      svg: 'images/atlas/atlas_16_futuro.svg?v=44',          station: 2, href: 'capitulo_17.html#la-tragedia-del-horizonte' },
+            { id: 'crispr',            num: 'CAP. XVI', title: 'El bisturí y el reloj',    chapter: 'El futuro · Sec. III',     svg: 'images/atlas/atlas_16_futuro.svg?v=44',          station: 3, href: 'capitulo_17.html#el-bisturi-y-el-reloj' }
         ];
 
-        const svgCache = new Map();
+        const atlasTextCache = new Map();
+        const isolatedSvgCache = new Map();
         let currentMode = 'dark';
 
+        async function getAtlasText(url) {
+            if (!atlasTextCache.has(url)) {
+                atlasTextCache.set(url, fetch(url).then(r => r.text()));
+            }
+            return atlasTextCache.get(url);
+        }
+
+        async function extractUprightObjectSvg(item) {
+            if (isolatedSvgCache.has(item.id)) return isolatedSvgCache.get(item.id);
+            const rawText = await getAtlasText(item.svg);
+            const stage = document.getElementById('svg-measure-stage');
+            stage.innerHTML = rawText;
+
+            const srcSvg = stage.querySelector('svg');
+            const placed = srcSvg && srcSvg.querySelector(`#placed-station-${item.station}`);
+            // Take the inner upright <g> (strips the map's rotation/placement transform completely!)
+            const innerG = placed ? placed.firstElementChild : (srcSvg && srcSvg.querySelector(`#station-${item.station}`));
+            if (!innerG) return null;
+
+            // Create clean standalone upright SVG & measure exact bounding box
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const cleanSvg = document.createElementNS(svgNS, 'svg');
+            cleanSvg.setAttribute('xmlns', svgNS);
+            cleanSvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+            const clone = innerG.cloneNode(true);
+            cleanSvg.appendChild(clone);
+
+            stage.innerHTML = '';
+            stage.appendChild(cleanSvg);
+            const bb = clone.getBBox();
+            const padX = Math.max(40, bb.width * 0.12);
+            const padY = Math.max(40, bb.height * 0.12);
+            const vx = bb.x - padX;
+            const vy = bb.y - padY;
+            const vw = bb.width + padX * 2;
+            const vh = bb.height + padY * 2;
+
+            cleanSvg.setAttribute('viewBox', `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+            cleanSvg.setAttribute('width', vw.toFixed(1));
+            cleanSvg.setAttribute('height', vh.toFixed(1));
+
+            const serialized = new XMLSerializer().serializeToString(cleanSvg);
+            stage.innerHTML = '';
+
+            const result = { svgString: serialized, vw, vh };
+            isolatedSvgCache.set(item.id, result);
+            return result;
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            // Dropdown toggle
             const dd = document.querySelector('.ui-top-right.dropdown');
             if (dd) {
                 dd.querySelector('.dropdown-trigger').addEventListener('click', (e) => {
@@ -305,7 +383,6 @@
                 });
             }
 
-            // Theme toggle (Obsidiana vs Papel)
             document.querySelectorAll('.theme-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     currentMode = btn.getAttribute('data-mode');
@@ -321,7 +398,8 @@
                 card.className = 'art-card';
 
                 const preview = document.createElement('div');
-                preview.className = 'art-preview';
+                preview.className = 'art-preview' + (item.img ? ' is-cover' : '');
+
                 if (item.img) {
                     const img = document.createElement('img');
                     img.src = item.img;
@@ -329,12 +407,9 @@
                     img.loading = 'lazy';
                     preview.appendChild(img);
                 } else if (item.svg) {
-                    fetch(item.svg)
-                        .then(r => r.text())
-                        .then(txt => {
-                            svgCache.set(item.id, txt);
-                            preview.innerHTML = txt;
-                        });
+                    extractUprightObjectSvg(item).then(res => {
+                        if (res) preview.innerHTML = res.svgString;
+                    });
                 }
 
                 const body = document.createElement('div');
@@ -344,10 +419,11 @@
                         <span class="art-title">${item.title}</span>
                         <span class="art-num">${item.num}</span>
                     </div>
+                    <div class="art-sub">${item.chapter}</div>
                     <div class="art-actions">
                         <button type="button" class="dl-btn" data-fmt="desktop">ESCRITORIO 4K</button>
                         <button type="button" class="dl-btn" data-fmt="mobile">MÓVIL</button>
-                        <a href="${item.plate}" class="dl-btn" download>LÁMINA 2:3</a>
+                        <a href="${item.href}" class="dl-btn">IR AL TEXTO →</a>
                     </div>
                 `;
 
@@ -387,8 +463,8 @@
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, W, H);
 
-            // Subtle architectural frame
-            const pad = isDesktop ? 96 : 64;
+            // Hairline museum frame + subtle corner registration ticks
+            const pad = isDesktop ? 110 : 72;
             ctx.strokeStyle = fg;
             ctx.globalAlpha = 0.14;
             ctx.lineWidth = 2;
@@ -397,40 +473,38 @@
 
             if (item.img) {
                 const img = await loadImage(item.img);
-                const availW = W - pad * 3;
+                const availW = W - pad * 3.2;
                 const availH = H - pad * 3.4;
                 const sc = Math.min(availW / img.width, availH / img.height);
                 const dw = img.width * sc, dh = img.height * sc;
                 ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
             } else if (item.svg) {
-                let rawSvg = svgCache.get(item.id);
-                if (!rawSvg) {
-                    rawSvg = await (await fetch(item.svg)).text();
-                    svgCache.set(item.id, rawSvg);
-                }
-                // Bake explicit stroke/fill color replacing currentColor for standalone rasterization
-                const themedSvg = rawSvg.replace(/currentColor/g, fg);
+                const isolated = await extractUprightObjectSvg(item);
+                if (!isolated) return;
+                const themedSvg = isolated.svgString.replace(/currentColor/g, fg);
                 const blob = new Blob([themedSvg], { type: 'image/svg+xml;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 try {
                     const img = await loadImage(url);
-                    const availW = W - pad * 2.6;
-                    const availH = H - pad * 3.4;
-                    const sc = Math.min(availW / 3600, availH / 2400) * (isDesktop ? 1.0 : 1.35);
-                    const dw = 3600 * sc, dh = 2400 * sc;
-                    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2 - (isDesktop ? 24 : 40), dw, dh);
+                    // Monumental centered composition with generous museum negative space
+                    const availW = isDesktop ? (W * 0.56) : (W * 0.78);
+                    const availH = isDesktop ? (H * 0.62) : (H * 0.50);
+                    const sc = Math.min(availW / isolated.vw, availH / isolated.vh);
+                    const dw = isolated.vw * sc;
+                    const dh = isolated.vh * sc;
+                    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2 - (isDesktop ? 26 : 40), dw, dh);
                 } finally {
                     URL.revokeObjectURL(url);
                 }
             }
 
-            // Minimal Swiss editorial footer
+            // Whisper-quiet Swiss editorial colophon at bottom
             ctx.fillStyle = fg;
-            ctx.globalAlpha = 0.48;
-            ctx.font = `${isDesktop ? 22 : 20}px "JetBrains Mono", Menlo, monospace`;
+            ctx.globalAlpha = 0.45;
+            ctx.font = `${isDesktop ? 22 : 19}px "JetBrains Mono", Menlo, monospace`;
             ctx.textAlign = 'center';
-            const footer = `LAS ESCALAS  ·  ${item.num}  ·  ${item.title.toUpperCase()}  ·  CARLOS SERVETTO + ANTIGRAVITY`;
-            ctx.fillText(footer, W / 2, H - (isDesktop ? 44 : 28));
+            const footer = `LAS ESCALAS  ·  ${item.title.toUpperCase()}  ·  CARLOS SERVETTO + ANTIGRAVITY`;
+            ctx.fillText(footer, W / 2, H - (isDesktop ? 48 : 30));
             ctx.globalAlpha = 1;
 
             const pngUrl = canvas.toDataURL('image/png');
