@@ -129,21 +129,51 @@ document.addEventListener("DOMContentLoaded", () => {
         const arc = s * s;
 
         const distFactor = clamp(dist / 2200, 0.5, 1.15);
-        const baseZoom = lerp(a.zoom, b.zoom, easePos);
 
-        // Gentle cruising altitude breath (instead of extreme zoom-out / zoom-in pogo)
-        const cruiseZoom = Math.min(baseZoom, Math.max(1.22, 1.65 - distFactor * 0.28));
-        const finalZoom = (a.isHero && b.isHero)
-            ? baseZoom
-            : lerp(baseZoom, cruiseZoom, arc * 0.85);
+        // Chapter opening hero (#portada) starts in dramatic ~46° diagonal 3D aerial perspective (matching Home!)
+        // instead of flat top-down zenithal view, then glides smoothly down to 0° zenith as you enter Section I.
+        const heroPitch = prefersReducedMotion ? 0 : 46;
+        const heroBank = prefersReducedMotion ? 0 : -5.5;
+        const heroZLift = prefersReducedMotion ? 0 : 140;
+        const heroYOff = prefersReducedMotion ? 0 : vh * 0.055;
 
-        // Fluid 3D overflight angle & gentle banking
-        const maxPitch = (a.isHero || b.isHero) ? 42 : (40 + distFactor * 9);
-        const pitch = shouldFly ? maxPitch * arc : 0;
-        const bankDir = clamp(dx / 1400, -1, 1);
-        const headingRot = lerp(a.rot, b.rot, easePos);
-        const bank = headingRot + (shouldFly ? (-bankDir * 8.5 * arc) : 0);
-        const zLift = shouldFly ? (115 * distFactor * arc) : 0;
+        const aZoom = a.isHero ? a.zoom * 1.18 : a.zoom;
+        const bZoom = b.isHero ? b.zoom * 1.18 : b.zoom;
+        const baseZoom = lerp(aZoom, bZoom, easePos);
+
+        let finalZoom = baseZoom;
+        let pitch = 0;
+        let bank = lerp(a.rot, b.rot, easePos);
+        let zLift = 0;
+        let yOff = 0;
+
+        if (a.isHero && b.isHero) {
+            pitch = heroPitch;
+            bank = heroBank;
+            zLift = heroZLift;
+            yOff = heroYOff;
+        } else if (a.isHero && !b.isHero) {
+            // Smooth monotonic descent from 46° diagonal panorama into zenithal Section I
+            pitch = lerp(heroPitch, 0, easePos);
+            bank = lerp(heroBank, b.rot, easePos);
+            zLift = lerp(heroZLift, 0, easePos);
+            yOff = lerp(heroYOff, 0, easePos);
+        } else if (!a.isHero && b.isHero) {
+            pitch = lerp(0, heroPitch, easePos);
+            bank = lerp(a.rot, heroBank, easePos);
+            zLift = lerp(0, heroZLift, easePos);
+            yOff = lerp(0, heroYOff, easePos);
+        } else {
+            // Normal section-to-section flight: silky Catmull-Rom 3D overflight across mountains
+            const cruiseZoom = Math.min(baseZoom, Math.max(1.22, 1.65 - distFactor * 0.28));
+            finalZoom = lerp(baseZoom, cruiseZoom, arc * 0.85);
+            const maxPitch = 40 + distFactor * 9;
+            pitch = shouldFly ? maxPitch * arc : 0;
+            const bankDir = clamp(dx / 1400, -1, 1);
+            bank = lerp(a.rot, b.rot, easePos) + (shouldFly ? (-bankDir * 8.5 * arc) : 0);
+            zLift = shouldFly ? (115 * distFactor * arc) : 0;
+            yOff = vh * 0.04 * arc;
+        }
 
         // Continuous Catmull-Rom spline through stations for seamless unbroken glide from place to place
         let targetX = lerp(a.x, b.x, easePos);
@@ -164,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
         camTarget.bank = bank;
         camTarget.zLift = zLift;
         camTarget.screenX = lerp(a.screenX, b.screenX, easePos);
-        camTarget.screenY = lerp(a.screenY, b.screenY, easePos) + (vh * 0.04 * arc);
+        camTarget.screenY = lerp(a.screenY, b.screenY, easePos) + yOff;
         camTarget.baseScale = lerp(a.baseScale, b.baseScale, easePos);
     }
 
@@ -456,7 +486,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (scaleMetric && currentStep) {
             const narrativeMetric = currentStep.getAttribute('data-metric') || 1;
-            if (isFlying) {
+            if (currentStep.classList.contains('hero')) {
+                scaleMetric.innerHTML = `MAPA · ${Math.round(pitch)}°<br>ESCALA 1:${narrativeMetric}`;
+            } else if (isFlying) {
                 scaleMetric.innerHTML = `VUELO ${camState.zoom.toFixed(1)}× · ${Math.round(pitch)}°<br>ESCALA 1:${narrativeMetric}`;
             } else {
                 scaleMetric.innerHTML = `CENIT ${camState.zoom.toFixed(1)}×<br>ESCALA 1:${narrativeMetric}`;
